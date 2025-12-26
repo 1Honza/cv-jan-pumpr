@@ -1,0 +1,1979 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8" />
+    <title>Jan Pumpr – PLC a C# programátor | Traceability & Automatizace</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Jan Pumpr – PLC a C# programátor, specialista na automatizaci, traceability a výrobní linky." />
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Ikony (Font Awesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Prism.js theme (syntax highlighting) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+
+    <!-- Prism.js (deferred) + C# component -->
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-clike.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-csharp.min.js"></script>
+
+    <style>
+        :root {
+            --bg: #050816;
+            --bg-alt: #0b1020;
+            --bg-soft: #111827;
+            --accent: #3b82f6;
+            --accent-soft: rgba(59,130,246,0.15);
+            --accent-strong: #60a5fa;
+            --text: #e5e7eb;
+            --text-muted: #9ca3af;
+            --border-subtle: rgba(148,163,184,0.3);
+            --chip-bg: rgba(15,23,42,0.9);
+            --shadow-soft: 0 18px 40px rgba(15,23,42,0.7);
+            --radius-lg: 18px;
+            --radius-pill: 999px;
+            --transition-fast: 0.18s ease-out;
+            --transition-med: 0.25s ease;
+        }
+
+
+
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1.6fr 1.4fr;
+            gap: 20px;
+        }
+
+        .left-column {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .right-column {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .code-box {
+            background: #1e1e1e;
+            color: #dcdcdc;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            font-family: "Fira Code", monospace;
+            font-size: 13px;
+            line-height: 1.5;
+            border: 1px solid #333;
+            overflow: auto;
+        }
+
+            .code-box pre {
+                margin: 0; /* odstraní extra mezery */
+                overflow: auto; /* vlastný scroll na <pre> */
+            }
+
+            .code-box code {
+                white-space: pre; /* nezalamovat řádky */
+                display: inline-block; /* umožní růst do šířky */
+                min-width: max-content; /* šířka podle obsahu => scroll se aktivuje */
+            }
+
+        .card {
+            overflow: visible;
+        }
+
+            .card .code-box {
+                position: relative;
+                z-index: 1;
+            }
+
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            height: 100%;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+            a:hover {
+                color: var(--accent-strong);
+            }
+
+        .page {
+            min-height: 100vh;
+            background: radial-gradient(circle at top, #1f2937 0, #020617 48%, #000 100%);
+            color: var(--text);
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(18px);
+            background: linear-gradient(to bottom, rgba(3,7,18,0.92), rgba(3,7,18,0.8), transparent);
+            border-bottom: 1px solid rgba(148,163,184,0.2);
+        }
+
+        .nav {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 14px;
+            background: conic-gradient(from 160deg, #22c55e, #3b82f6, #a855f7, #22c55e);
+            padding: 2px;
+            box-shadow: 0 0 25px rgba(59,130,246,0.65);
+        }
+
+        .logo-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 12px;
+            background: radial-gradient(circle at 20% 20%, #0f172a, #020617);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #e5e7eb;
+            font-family: "Fira Code", monospace;
+            font-size: 16px;
+            letter-spacing: -0.03em;
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .brand-name {
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            font-size: 15px;
+        }
+
+        .brand-role {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 18px;
+            font-size: 13px;
+        }
+
+            .nav-menu a {
+                padding: 6px 10px;
+                border-radius: 999px;
+                border: 1px solid transparent;
+                color: var(--text-muted);
+                transition: var(--transition-fast);
+            }
+
+                .nav-menu a:hover {
+                    color: #e5e7eb;
+                    border-color: rgba(148,163,184,0.5);
+                    background: rgba(15,23,42,0.9);
+                }
+
+        .lang-switch {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .flag {
+            width: 24px;
+            height: 16px;
+            cursor: pointer;
+            border: 1px solid rgba(255,255,255,0.4);
+            border-radius: 3px;
+            transition: transform 0.15s ease;
+        }
+
+            .flag:hover {
+                transform: scale(1.15);
+            }
+
+        main {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 24px 20px 80px 20px;
+        }
+
+        /* Hero */
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(0, 3fr) minmax(0, 2.5fr);
+            gap: 40px;
+            padding: 36px 0 40px 0;
+            align-items: center;
+        }
+
+        .hero-left {
+            position: relative;
+            padding-right: 12px;
+        }
+
+        .hero-badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            background: rgba(15,23,42,0.9);
+            border-radius: 999px;
+            border: 1px solid rgba(148,163,184,0.5);
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+            .hero-badge i {
+                color: #facc15;
+            }
+
+        .hero-title {
+            font-size: clamp(30px, 3.1vw, 40px);
+            line-height: 1.1;
+            margin-bottom: 14px;
+            letter-spacing: -0.04em;
+        }
+
+            .hero-title span {
+                background: linear-gradient(120deg, #60a5fa, #a855f7, #22c55e);
+                -webkit-background-clip: text;
+                color: transparent;
+            }
+
+        .hero-subtitle {
+            font-size: 15px;
+            color: var(--text-muted);
+            max-width: 580px;
+            margin-bottom: 22px;
+        }
+
+        .hero-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .tag-chip {
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(15,23,42,0.9);
+            border: 1px solid rgba(148,163,184,0.45);
+            font-size: 12px;
+            color: var(--text-muted);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+            .tag-chip i {
+                font-size: 11px;
+                color: var(--accent-strong);
+            }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+            font-size: 13px;
+            font-weight: 500;
+            box-shadow: 0 12px 28px rgba(37,99,235,0.45);
+            transition: transform var(--transition-fast), box-shadow var(--transition-fast), opacity var(--transition-fast);
+        }
+
+            .btn-primary:hover {
+                transform: translateY(-1px);
+                box-shadow: 0 16px 36px rgba(37,99,235,0.6);
+                opacity: 0.96;
+            }
+
+            .btn-primary i {
+                font-size: 12px;
+            }
+
+        .btn-ghost {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            border: 1px solid rgba(148,163,184,0.5);
+            background: rgba(15,23,42,0.85);
+            color: var(--text-muted);
+            font-size: 13px;
+            cursor: pointer;
+            transition: var(--transition-fast);
+        }
+
+            .btn-ghost:hover {
+                background: rgba(15,23,42,1);
+                color: #e5e7eb;
+            }
+
+            .btn-ghost i {
+                font-size: 12px;
+            }
+
+        .hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .hero-meta-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border-radius: 999px;
+            background: rgba(15,23,42,0.9);
+            border: 1px solid rgba(148,163,184,0.4);
+        }
+
+            .hero-meta-item strong {
+                color: #e5e7eb;
+                font-weight: 500;
+            }
+
+        .hero-right {
+            position: relative;
+            height: 100%;
+            min-height: 260px;
+        }
+
+        .hero-orbit {
+            position: relative;
+            width: 100%;
+            max-width: 360px;
+            margin-left: auto;
+            aspect-ratio: 4/5;
+            border-radius: 32px;
+            background: radial-gradient(circle at 20% 0%, rgba(59,130,246,0.35), transparent 50%), radial-gradient(circle at 80% 100%, rgba(56,189,248,0.45), transparent 55%), #020617;
+            border: 1px solid rgba(148,163,184,0.5);
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+        }
+
+            .hero-orbit::before {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background-image: url("https://images.pexels.com/photos/1181675/pexels-photo-1181675.jpeg?auto=compress&cs=tinysrgb&w=800");
+                background-size: cover;
+                background-position: center;
+                opacity: 0.18;
+                mix-blend-mode: screen;
+            }
+
+        .hero-photo-wrap {
+            position: absolute;
+            inset: 16px;
+            border-radius: 24px;
+            border: 1px solid rgba(148,163,184,0.55);
+            overflow: hidden;
+            background: radial-gradient(circle at 20% 0%, rgba(59,130,246,0.4), transparent 55%), #020617;
+        }
+
+        .hero-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.92;
+        }
+
+        .hero-card {
+            position: absolute;
+            left: 4%;
+            right: 4%;
+            bottom: 10%;
+            padding: 10px 12px;
+            border-radius: 14px;
+            background: rgba(15,23,42,0.95);
+            border: 1px solid rgba(148,163,184,0.6);
+            box-shadow: 0 16px 35px rgba(15,23,42,0.9);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 11px;
+        }
+
+        .hero-card-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 12px;
+            background: radial-gradient(circle at 30% 0, #22c55e, #1e40af);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .hero-card-text strong {
+            display: block;
+            font-size: 11px;
+            margin-bottom: 1px;
+        }
+
+        .section {
+            margin-top: 32px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            letter-spacing: -0.03em;
+        }
+
+        .section-subtitle {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .section-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.4fr);
+            gap: 20px;
+        }
+
+        .card {
+            border-radius: var(--radius-lg);
+            background: radial-gradient(circle at 0 0, rgba(148,163,184,0.12), transparent 48%), linear-gradient(to bottom right, rgba(15,23,42,0.98), rgba(2,6,23,0.98));
+            border: 1px solid rgba(148,163,184,0.5);
+            padding: 18px 18px 16px 18px;
+            box-shadow: var(--shadow-soft);
+            position: relative;
+            overflow: hidden;
+        }
+
+            .card::before {
+                content: "";
+                position: absolute;
+                inset: -40%;
+                background: radial-gradient(circle at 0 0, rgba(56,189,248,0.18), transparent 55%);
+                opacity: 0;
+                transition: opacity var(--transition-med);
+                pointer-events: none;
+            }
+
+            .card:hover::before {
+                opacity: 1;
+            }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .card-title {
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .card-tag {
+            padding: 4px 9px;
+            border-radius: 999px;
+            background: rgba(15,23,42,0.85);
+            border: 1px solid rgba(148,163,184,0.4);
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .card-body {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .list {
+            list-style: none;
+            margin-top: 8px;
+        }
+
+            .list li {
+                display: flex;
+                gap: 8px;
+                align-items: flex-start;
+                margin-bottom: 4px;
+            }
+
+                .list li i {
+                    font-size: 10px;
+                    color: var(--accent);
+                    margin-top: 4px;
+                }
+
+        .chips-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .chip {
+            padding: 5px 10px;
+            border-radius: 999px;
+            background: rgba(15,23,42,0.9);
+            border: 1px solid rgba(148,163,184,0.45);
+            font-size: 11px;
+            color: var(--text-muted);
+            position: relative;
+            z-index: 50;
+        }
+
+        .timeline {
+            border-left: 1px solid rgba(148,163,184,0.6);
+            padding-left: 18px;
+            margin-top: 4px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 18px;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -28px;
+            top: 4px;
+            width: 12px;
+            height: 12px;
+            border-radius: 999px;
+            background: #1d4ed8;
+            box-shadow: 0 0 0 4px rgba(37,99,235,0.3);
+        }
+
+        .timeline-header {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 14px;
+            align-items: baseline;
+            margin-bottom: 4px;
+        }
+
+        .timeline-role {
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .timeline-company {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .timeline-date {
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 999px;
+            border: 1px solid rgba(148,163,184,0.6);
+            color: var(--text-muted);
+        }
+
+        .timeline-body {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+            gap: 12px;
+            margin-top: 6px;
+        }
+
+        .skill-card {
+            border-radius: 14px;
+            background: rgba(15,23,42,0.97);
+            border: 1px solid rgba(148,163,184,0.55);
+            padding: 10px 11px;
+            font-size: 12px;
+        }
+
+        .skill-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            margin-bottom: 6px;
+        }
+
+        .skill-card-title {
+            font-weight: 500;
+            font-size: 12px;
+        }
+
+        .skill-card-body {
+            color: var(--text-muted);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 20px;
+        }
+
+        .contact-list {
+            list-style: none;
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+            .contact-list li {
+                margin-bottom: 6px;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                color: var(--text-muted);
+            }
+
+                .contact-list li i {
+                    width: 18px;
+                    color: var(--accent);
+                }
+
+        .scroll-top {
+            position: fixed;
+            right: 16px;
+            bottom: 18px;
+            z-index: 40;
+            width: 36px;
+            height: 36px;
+            border-radius: 999px;
+            border: 1px solid rgba(148,163,184,0.7);
+            background: radial-gradient(circle at 30% 0, rgba(56,189,248,0.7), rgba(15,23,42,0.9));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #e5e7eb;
+            cursor: pointer;
+            box-shadow: 0 12px 30px rgba(15,23,42,0.9);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: opacity var(--transition-med), transform var(--transition-med), visibility var(--transition-med);
+        }
+
+            .scroll-top.visible {
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0);
+            }
+
+        form, input, textarea, label {
+            position: relative;
+            z-index: 50;
+        }
+
+        .contact-list a {
+            position: relative;
+            z-index: 50;
+        }
+
+        @media (max-width: 880px) {
+            .hero {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 30px;
+            }
+
+            .hero-right {
+                order: -1;
+            }
+
+            .hero-orbit {
+                margin: 0 auto;
+            }
+
+            .section-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            .nav-menu {
+                display: none;
+            }
+
+            .nav {
+                padding-inline: 16px;
+            }
+
+            main {
+                padding-inline: 16px;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .hero-meta {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .hero-card {
+                left: 4%;
+                bottom: 5%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+
+        <header>
+            <nav class="nav">
+                <div class="nav-left">
+                    <div class="logo">
+                        <div class="logo-inner">JP</div>
+                    </div>
+                    <div class="brand-text">
+                        <div class="brand-name">Jan Pumpr</div>
+                        <div class="brand-role" data-i18n="brand-role">
+                            PLC & C# programátor | Traceability
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nav-menu">
+                    <a href="#o-mne" data-i18n="nav-about">O mně</a>
+                    <a href="#zkušenosti" data-i18n="nav-experience">Zkušenosti</a>
+                    <a href="#dovednosti" data-i18n="nav-skills">Dovednosti</a>
+                    <a href="#vzdelani" data-i18n="nav-education">Vzdělání</a>
+                    <a href="#kontakt" data-i18n="nav-contact">Kontakt</a>
+                </div>
+
+                <div class="lang-switch">
+                    <img src="https://flagcdn.com/w20/cz.png" id="lang-cz" class="flag" alt="CZ">
+                    <img src="https://flagcdn.com/w20/gb.png" id="lang-en" class="flag" alt="EN">
+                </div>
+            </nav>
+        </header>
+
+        <main>
+            <!-- HERO -->
+            <section class="hero" id="o-mne">
+                <div class="hero-left">
+                    <div class="hero-badge-row">
+                        <div class="hero-badge" data-i18n="hero-badge">
+                            <i class="fa-solid fa-microchip"></i>
+                            <span>20+ let v průmyslové automatizaci a CNC</span>
+                        </div>
+                    </div>
+
+                    <h1 class="hero-title" data-i18n="hero-title">
+                        Programátor PLC &amp; C# <span>pro chytré výrobní linky</span>
+                    </h1>
+
+                    <p class="hero-subtitle" data-i18n="hero-subtitle">
+                        Jsem programátor PLC a C# s dlouholetou praxí v automatizaci, robotických linkách a traceability systémů.
+                        Spojuji zkušenosti z mechatroniky, průmyslových robotů a vývoje desktopových aplikací pro výrobní prostředí.
+                        Mým cílem je stabilní, čitelné a dobře zdokumentované řešení, které usnadní výrobu i servis.
+                    </p>
+
+                    <div class="hero-tags">
+                        <div class="tag-chip" data-i18n="hero-tag-1">
+                            <i class="fa-solid fa-robot"></i>
+                            <span>Robotické linky (Kawasaki, Mitsubishi)</span>
+                        </div>
+                        <div class="tag-chip" data-i18n="hero-tag-2">
+                            <i class="fa-solid fa-diagram-project"></i>
+                            <span>PLC – SIMATIC, Mitsubishi, Omron, Keyence</span>
+                        </div>
+                        <div class="tag-chip" data-i18n="hero-tag-3">
+                            <i class="fa-solid fa-database"></i>
+                            <span>Traceability &amp; MS SQL</span>
+                        </div>
+                        <div class="tag-chip" data-i18n="hero-tag-4">
+                            <i class="fa-solid fa-code"></i>
+                            <span>C# .NET 8, WinForm, WPF</span>
+                        </div>
+                    </div>
+
+                    <div class="hero-actions">
+                        <button class="btn-primary" onclick="document.getElementById('zkušenosti').scrollIntoView({behavior:'smooth'})">
+                            <i class="fa-solid fa-timeline"></i>
+                            <span data-i18n="hero-btn-career">Prohlédnout si kariéru</span>
+                        </button>
+                        <button class="btn-ghost" onclick="document.getElementById('dovednosti').scrollIntoView({behavior:'smooth'})">
+                            <i class="fa-solid fa-layer-group"></i>
+                            <span data-i18n="hero-btn-skills">Technologie &amp; dovednosti</span>
+                        </button>
+                    </div>
+
+                    <div class="hero-meta">
+                        <div class="hero-meta-item" data-i18n="hero-meta-location">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span><strong>Soběslav</strong> – možnost dojezdu a spolupráce v ČR i zahraničí</span>
+                        </div>
+                        <div class="hero-meta-item" data-i18n="hero-meta-lang">
+                            <i class="fa-solid fa-language"></i>
+                            <span><strong>ČJ</strong> rodilý · <strong>AJ</strong> B1</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-right">
+                    <div class="hero-orbit">
+                        <div class="hero-photo-wrap">
+                            <img class="hero-photo"
+                                 src="https://images.pexels.com/photos/1181675/pexels-photo-1181675.jpeg?auto=compress&cs=tinysrgb&w=800"
+                                 alt="Portrét Jana Pumpra při práci s průmyslovou automatizací" />
+                        </div>
+
+                        <div class="hero-card" data-i18n="hero-card">
+                            <div class="hero-card-icon">
+                                <i class="fa-solid fa-plug-circle-bolt"></i>
+                            </div>
+                            <div class="hero-card-text">
+                                <strong>Traceability &amp; průmysl 4.0</strong>
+                                <span>Kompletní sledování výrobních dat, propojení s databázemi a výrobními systémy.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ZKUŠENOSTI -->
+            <section class="section" id="zkušenosti">
+                <div class="section-header">
+                    <h2 class="section-title" data-i18n="exp-title">Profesní zkušenosti</h2>
+                    <p class="section-subtitle" data-i18n="exp-subtitle">
+                        Od odborného výcviku přes testování po komplexní automatizační projekty
+                    </p>
+                </div>
+
+                <div class="section-grid two-columns">
+
+                    <!-- LEVÝ SLOUPEC -->
+                    <div class="left-column">
+
+                        <!-- Shrnutí praxe -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title" data-i18n="exp-summary-title">Shrnutí praxe</h3>
+                                <div class="card-tag" data-i18n="exp-summary-tag">PLC, C#, CNC, test technik, technická podpora</div>
+                            </div>
+                            <div class="card-body" data-i18n="exp-summary-body">
+                                <p>
+                                    Začínal jsem jako učitel odborného výcviku pro CNC stroje, následně jsem se přesunul k programování
+                                    PLC a CNC, testování výrobních linek a technické podpoře obráběcích center. Od roku 2017 se
+                                    věnuji hlavně programování PLC a C#, automatizaci, robotice a traceability ve výrobě.
+                                </p>
+                                <ul class="list">
+                                    <li><i class="fa-solid fa-check"></i><span>Komplexní řešení SW a HW – od návrhu a programování až po optimalizaci provozu.</span></li>
+                                    <li><i class="fa-solid fa-check"></i><span>Zkušenosti s mezinárodními projekty a komunikací s dodavateli i zákazníky.</span></li>
+                                    <li><i class="fa-solid fa-check"></i><span>Důraz na diagnostiku, čitelnost, dokumentaci a přenositelnost řešení.</span></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Ukázka kódu -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title" data-i18n="code-title">Ukázka kódu</h3>
+                                <div class="card-tag" data-i18n="code-tag">C#, SQL, async/await</div>
+                            </div>
+
+                            <div class="card-body">
+                                <p data-i18n="code-description">
+                                    Níže uvádím krátkou ukázku mé práce v C#. Jedná se o část repozitáře,
+                                    který demonstruje práci s databází, validaci vstupů, použití asynchronních metod
+                                    a čistou architekturu. Celý kód je dostupný na GitHubu.
+                                </p>
+
+                                <div class="code-box">
+
+
+<pre><code class="language-csharp">
+public static async Task<IEnumerable<Defect>> GetAllAsync(string tableName, string connectionString)
+{
+    if (!AllowedTables.Contains(tableName))
+        throw new ArgumentException("Nepovolená tabulka", nameof(tableName));
+
+    var list = new List<Defect>();
+
+    await using var conn = new SqlConnection(connectionString);
+    await conn.OpenAsync();
+
+    await using var cmd = new SqlCommand(
+        $"SELECT Id, COUNTER, ID_DEFECT, DEFECT_CZ, DEFECT_EN FROM {tableName}", conn);
+
+    await using var rdr = await cmd.ExecuteReaderAsync();
+
+    while (await rdr.ReadAsync())
+    {
+        list.Add(new Defect(
+            rdr["Id"] as int?,
+            rdr["COUNTER"] as int?,
+            rdr["ID_DEFECT"] as string,
+            rdr["DEFECT_CZ"] as string,
+            rdr["DEFECT_EN"] as string));
+    }
+
+    return list;
+}
+</code></pre>
+                                </div>
+
+                                <a href="https://github.com/1Honza/C-sharp-code-samples/blob/main/DefectsSample.cs"
+                                   class="btn" target="_blank" data-i18n="code-button">
+                                    Zobrazit celý kód
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- PRAVÝ SLOUPEC -->
+                    <div class="right-column">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title" data-i18n="exp-timeline-title">Kariérní timeline</h3>
+                                <div class="card-tag" data-i18n="exp-timeline-tag">
+                                    <i class="fa-solid fa-briefcase"></i> od roku 2005
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="timeline">
+
+                                    <!-- MEKTEC -->
+                                    <div class="timeline-item" data-i18n="exp-mektec">
+                                        <div class="timeline-dot"></div>
+                                        <div class="timeline-header">
+                                            <div class="timeline-role">Programátor PLC, C#</div>
+                                            <div class="timeline-company">MEKTEC CZ s.r.o., České Budějovice</div>
+                                            <div class="timeline-date">06/2017 – dosud</div>
+                                        </div>
+                                        <div class="timeline-body">
+                                            <ul class="list">
+                                                <li><i class="fa-solid fa-angle-right"></i><span>Řízení a zavádění robotických linek (Kawasaki, Mitsubishi) a automatizačních aplikací.</span></li>
+                                                <li><i class="fa-solid fa-angle-right"></i><span>Vedení výběrových řízení a jednání s dodavateli automatizačních řešení.</span></li>
+                                                <li><i class="fa-solid fa-angle-right"></i><span>Programování PLC (Simatic S7 – TIA Portal, HMI, WinCC, Mitsubishi, Omron, Keyence).</span></li>
+                                                <li><i class="fa-solid fa-angle-right"></i><span>Vývoj C# .NET 8 aplikací (WinForm, WPF, XAML), práce s SQL a GitHubem.</span></li>
+                                                <li><i class="fa-solid fa-angle-right"></i><span>Traceability systém – sledování výrobních dat, integrace s MS SQL a výrobními systémy.</span></li>
+                                                <li><i class="fa-solid fa-angle-right"></i><span>Protokoly EtherCAT, PROFINET, EtherNET/IP, CC-Link, SLMP.</span></li>
+                                                <li><i class="fa-solid fa-angle-right"></i><span>Optimalizace SW a HW stávajících zařízení, tvorba projektové dokumentace, návrh a stavba rozvaděčů.</span></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+
+                                    <!-- KOVOSVIT -->
+                                    <div class="timeline-item" data-i18n="exp-kovosvit">
+                                        <div class="timeline-dot"></div>
+                                        <div class="timeline-header">
+                                            <div class="timeline-role">Technická podpora</div>
+                                            <div class="timeline-company">KOVOSVIT MAS, a.s., Sezimovo Ústí II</div>
+                                            <div class="timeline-date">10/2012 – 05/2017</div>
+                                        </div>
+                                        <div class="timeline-body">
+                                            <ul class="list">
+                                                <li><i class="fa-solid fa-angle-right"></i><span>Analýza poruch obráběcích center.</span></li>
+                                                <li><i class="fa-solid fa-angle-right"></i><span>Řešení softwarových, elektrických a mechanických závad.</span></li>
+                                                <li><i class="fa-solid fa-angle-right"></i><span>Podpora zákazníkům včetně dálkové diagnostiky (eWON).</span></li>
+                                                <li><i class="fa-solid fa-angle-right"></i><span>Specifikace náhradních dílů a školení servisních pracovníků.</span></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+
+                                    <!-- Continental -->
+                                    <div class="timeline-item" data-i18n="exp-continental">
+                                        <div class="timeline-dot"></div>
+                                        <div class="timeline-header">
+                                            <div class="timeline-role">Test technik</div>
+                                            <div class="timeline-company">Continental Automotive s.r.o., Brandýs nad Labem</div>
+                                            <div class="timeline-date">11/2009 – 09/2012</div>
+                                        </div>
+                                        <div class="timeline-body">
+                                            <ul class="list">
+                                                <li><i class="fa-solid fa-angle-right"></i><span>Řešení technické dostupnosti výrobních linek pro automobilové zákazníky (BMW, Mercedes, Audi, VW, Opel, Škoda, Renault).</span></li>
+                                                <li><i class="fa-solid fa-angle-right"></i><span>Analýza poruch jednoúčelových strojů (JÚS) a jejich odstranění.</span></li>
+                                                <li><i class="fa-solid fa-angle-right"></i><span>Odlaďování SW (Victor, VisionPro, Insight, TestExec, MCD).</span></li>
+                                                <li><i class="fa-solid fa-angle-right"></i><span>Řešení problematiky kamer Cognex, Dataman, Omron, práce s databázemi LMN a SAP.</span></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- Další část timeline -->
+            <div class="section-grid" style="margin-top: 16px;">
+                <div class="card" data-i18n="exp-motorjikov">
+                    <div class="card-header">
+                        <h3 class="card-title">Programování PLC a CNC</h3>
+                        <div class="card-tag">Motor Jikov Fostron a.s.</div>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Programátor PLC a CNC</strong> – Motor Jikov Fostron a.s., České Budějovice (02/2007 – 10/2009)</p>
+                        <ul class="list">
+                            <li>
+                                <i class="fa-solid fa-angle-right"></i>
+                                <span>Elektroprojekční práce pro automatizaci a jednoúčelové stroje.</span>
+                            </li>
+                            <li>
+                                <i class="fa-solid fa-angle-right"></i>
+                                <span>Programování PLC (SIEMENS, MITSUBISHI, LENZE), projektování a oživování JÚS.</span>
+                            </li>
+                            <li>
+                                <i class="fa-solid fa-angle-right"></i>
+                                <span>Odlaďování a diagnostika SW.</span>
+                            </li>
+                            <li>
+                                <i class="fa-solid fa-angle-right"></i>
+                                <span>Programování CNC stroje CHIRON M800 (SINUMERIK D840, KOVOPROG 2.5D – frézování, vrtání, závitování).</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+
+                <div class="card" data-i18n="exp-teaching">
+                    <div class="card-header">
+                        <h3 class="card-title">Výuka a odborný výcvik</h3>
+                        <div class="card-tag">VOŠ, SŠ – COP Sezimovo Ústí II</div>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Učitel odborného výcviku (elektro)</strong> – obor Mechanik číslicově řízených strojů CNC (10/2005 – 01/2007)</p>
+                        <ul class="list">
+                            <li>
+                                <i class="fa-solid fa-angle-right"></i>
+                                <span>Výuka řízení a regulace (automatizace), snímačů, senzorů, převodníků.</span>
+                            </li>
+                            <li>
+                                <i class="fa-solid fa-angle-right"></i>
+                                <span>Principy programovatelných automatů, reléových obvodů, regulátorů a klopných obvodů.</span>
+                            </li>
+                            <li>
+                                <i class="fa-solid fa-angle-right"></i>
+                                <span>Řešení vstupů/výstupů u CNC strojů, elektrické parametry a typy signálů.</span>
+                            </li>
+                            <li>
+                                <i class="fa-solid fa-angle-right"></i>
+                                <span>Tvorba SW, komunikace a strojní data (SINUMERIK, PHILIPS), měniče, servopohony, HW a SW.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+
+
+            <!-- DOVEDNOSTI -->
+            <section class="section" id="dovednosti">
+                <div class="section-header">
+                    <h2 class="section-title" data-i18n="skills-title">Technologie &amp; dovednosti</h2>
+                    <p class="section-subtitle" data-i18n="skills-subtitle">
+                        PLC, programování, databáze, diagnostika a průmyslové komunikační protokoly
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title" data-i18n="skills-stack-title">Technický stack</h3>
+                        <div class="card-tag" data-i18n="skills-stack-tag">
+                            <i class="fa-solid fa-gears"></i> průmysl &amp; software
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="skills-grid">
+                            <div class="skill-card" data-i18n="skills-plc">
+                                <div class="skill-card-header">
+                                    <div class="skill-card-title">PLC &amp; HMI</div>
+                                    <span class="card-tag" style="font-size:10px;">SIMATIC, Mitsubishi, Omron…</span>
+                                </div>
+                                <div class="skill-card-body">
+                                    <ul class="list">
+                                        <li><i class="fa-solid fa-circle"></i><span>Siemens: TIA Portal 16, STEP 7, WinCC, LOGO!Soft, MicroWin</span></li>
+                                        <li><i class="fa-solid fa-circle"></i><span>Mitsubishi: GX Works2, GX Works3</span></li>
+                                        <li><i class="fa-solid fa-circle"></i><span>Omron, Keyence, ProFace, LENZE, SMC</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="skill-card" data-i18n="skills-dev">
+                                <div class="skill-card-header">
+                                    <div class="skill-card-title">Programování &amp; SW vývoj</div>
+                                    <span class="card-tag" style="font-size:10px;">C# .NET, Python…</span>
+                                </div>
+                                <div class="skill-card-body">
+                                    <ul class="list">
+                                        <li><i class="fa-solid fa-circle"></i><span>C# .NET 8, WinForm, WPF, XAML</span></li>
+                                        <li><i class="fa-solid fa-circle"></i><span>Python, SQL, MS SQL Server (SSMS)</span></li>
+                                        <li><i class="fa-solid fa-circle"></i><span>Historicky: C/C++, Basic, Visual Basic, HTML</span></li>
+                                        <li><i class="fa-solid fa-circle"></i><span>Vývoj firemních desktopových aplikací pro výrobu</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="skill-card" data-i18n="skills-trace">
+                                <div class="skill-card-header">
+                                    <div class="skill-card-title">Traceability &amp; databáze</div>
+                                    <span class="card-tag" style="font-size:10px;">výrobní procesy</span>
+                                </div>
+                                <div class="skill-card-body">
+                                    <ul class="list">
+                                        <li><i class="fa-solid fa-circle"></i><span>Traceability s MS SQL – sledování procesů, operací, odpovědných osob</span></li>
+                                        <li><i class="fa-solid fa-circle"></i><span>Integrace s výrobními systémy a databázemi</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="skill-card" data-i18n="skills-proto">
+                                <div class="skill-card-header">
+                                    <div class="skill-card-title">Komunikační protokoly</div>
+                                    <span class="card-tag" style="font-size:10px;">průmyslové sběrnice</span>
+                                </div>
+                                <div class="skill-card-body">
+                                    <ul class="list">
+                                        <li><i class="fa-solid fa-circle"></i><span>EtherCAT, PROFINET</span></li>
+                                        <li><i class="fa-solid fa-circle"></i><span>EtherNET/IP, CC-Link, SLMP</span></li>
+                                        <li><i class="fa-solid fa-circle"></i><span>TCP/IP, síťové topologie</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="skill-card" data-i18n="skills-vision">
+                                <div class="skill-card-header">
+                                    <div class="skill-card-title">Kamerové systémy</div>
+                                    <span class="card-tag" style="font-size:10px;">Cognex, Omron</span>
+                                </div>
+                                <div class="skill-card-body">
+                                    <ul class="list">
+                                        <li><i class="fa-solid fa-circle"></i><span>Cognex, Dataman, Omron, Keyence</span></li>
+                                        <li><i class="fa-solid fa-circle"></i><span>Insight, TestExec, MCD, VisionPro, Victor</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="skill-card" data-i18n="skills-tools">
+                                <div class="skill-card-header">
+                                    <div class="skill-card-title">OS &amp; nástroje</div>
+                                    <span class="card-tag" style="font-size:10px;">PC &amp; vývoj</span>
+                                </div>
+                                <div class="skill-card-body">
+                                    <ul class="list">
+                                        <li><i class="fa-solid fa-circle"></i><span>Windows, Linux (Raspbian, Raspberry Pi)</span></li>
+                                        <li><i class="fa-solid fa-circle"></i><span>MS Office, Visual Studio 2022, PyCharm 2020</span></li>
+                                        <li><i class="fa-solid fa-circle"></i><span>AI Copilot GitHub, ProfiCad, AutoCAD</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="skill-card" data-i18n="skills-diagnostics">
+                                <div class="skill-card-header">
+                                    <div class="skill-card-title">Diagnostika &amp; měření</div>
+                                    <span class="card-tag" style="font-size:10px;">mechatronika</span>
+                                </div>
+                                <div class="skill-card-body">
+                                    <ul class="list">
+                                        <li><i class="fa-solid fa-circle"></i><span>Měření a diagnostika elektrických zařízení</span></li>
+                                        <li><i class="fa-solid fa-circle"></i><span>Řízení a regulace (astatické/statické soustavy)</span></li>
+                                        <li><i class="fa-solid fa-circle"></i><span>Řízení asynchronních a synchronních motorů</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="skill-card" data-i18n="skills-soft">
+                                <div class="skill-card-header">
+                                    <div class="skill-card-title">Osobnostní vlastnosti</div>
+                                    <span class="card-tag" style="font-size:10px;">spolupráce &amp; spolehlivost</span>
+                                </div>
+                                <div class="skill-card-body">
+                                    <ul class="list">
+                                        <li><i class="fa-solid fa-circle"></i><span>Časová flexibilita, ochota učit se novým technologiím</span></li>
+                                        <li><i class="fa-solid fa-circle"></i><span>Práce v týmu i samostatně, dobré komunikační a organizační schopnosti</span></li>
+                                        <li><i class="fa-solid fa-circle"></i><span>Orientace v technické dokumentaci</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="skill-card" data-i18n="skills-cert">
+                                <div class="skill-card-header">
+                                    <div class="skill-card-title">Oprávnění &amp; řízení</div>
+                                    <span class="card-tag" style="font-size:10px;">bezpečnost</span>
+                                </div>
+                                <div class="skill-card-body">
+                                    <ul class="list">
+                                        <li><i class="fa-solid fa-circle"></i><span>NV 194/2022 (dříve vyhláška 50/§6)</span></li>
+                                        <li><i class="fa-solid fa-circle"></i><span>Řidičský průkaz sk. B – aktivní řidič</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VZDĚLÁNÍ -->
+            <section class="section" id="vzdelani">
+                <div class="section-header">
+                    <h2 class="section-title" data-i18n="edu-title">Vzdělání</h2>
+                    <p class="section-subtitle" data-i18n="edu-subtitle">
+                        Silný základ v mechatronice, automatizaci a počítačových systémech
+                    </p>
+                </div>
+
+                <div class="section-grid">
+                    <div class="card" data-i18n="edu-vos">
+                        <div class="card-header">
+                            <h3 class="card-title">Vyšší odborné vzdělání</h3>
+                            <div class="card-tag">VOŠ Jihlava (2003–2005)</div>
+                        </div>
+                        <div class="card-body">
+                            <p><strong>Obor: Počítačové systémy</strong></p>
+                            <ul class="list" style="margin-top:6px;">
+                                <li><i class="fa-solid fa-angle-right"></i><span>HW, SW, TCP/IP protokoly, síťové topologie</span></li>
+                                <li><i class="fa-solid fa-angle-right"></i><span>OS Windows, Linux, MS Office</span></li>
+                                <li><i class="fa-solid fa-angle-right"></i><span>Programování C/C++, HTML</span></li>
+                                <li><i class="fa-solid fa-angle-right"></i><span>PLC/IPLC – funkce, řízení, programování (SIMATIC)</span></li>
+                                <li><i class="fa-solid fa-angle-right"></i><span>Procesorová technika, robotika, integrované a distribuované systémy</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="card" data-i18n="edu-ss">
+                        <div class="card-header">
+                            <h3 class="card-title">Středoškolské vzdělání</h3>
+                            <div class="card-tag">VOŠ, SŠ – COP Sezimovo Ústí II (1999–2003)</div>
+                        </div>
+                        <div class="card-body">
+                            <p><strong>Obor: Mechatronika, automatizace</strong></p>
+                            <ul class="list" style="margin-top:6px;">
+                                <li><i class="fa-solid fa-angle-right"></i><span>Měření a diagnostika elektrických zařízení</span></li>
+                                <li><i class="fa-solid fa-angle-right"></i><span>Řízení a regulace (astatická a statická regulovaná soustava)</span></li>
+                                <li><i class="fa-solid fa-angle-right"></i><span>Řízení asynchronních a synchronních motorů</span></li>
+                                <li><i class="fa-solid fa-angle-right"></i><span>Číslicová technika, A/D, D/A převodníky, servopohony</span></li>
+                                <li><i class="fa-solid fa-angle-right"></i><span>Programování v Basic, Visual Basic</span></li>
+                                <li><i class="fa-solid fa-angle-right"></i><span>Programování PLC (SIMATIC, OMRON, FESTO, TWIDO)</span></li>
+                                <li><i class="fa-solid fa-angle-right"></i><span>Souřadnicové systémy, řízení a programování robotů</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- JAZYKY & GITHUB -->
+            <section class="section">
+                <div class="section-header">
+                    <h2 class="section-title" data-i18n="lang-title">Jazyky &amp; GitHub</h2>
+                    <p class="section-subtitle" data-i18n="lang-subtitle">Co dalšího mohu nabídnout</p>
+                </div>
+
+                <div class="section-grid">
+                    <div class="card" data-i18n="lang-card">
+                        <div class="card-header">
+                            <h3 class="card-title">Jazykové znalosti</h3>
+                            <div class="card-tag"><i class="fa-solid fa-language"></i></div>
+                        </div>
+                        <div class="card-body">
+                            <ul class="list">
+                                <li><i class="fa-solid fa-angle-right"></i><span><strong>Čeština</strong> – rodilý mluvčí</span></li>
+                                <li><i class="fa-solid fa-angle-right"></i><span><strong>Angličtina</strong> – úroveň B1 (technické texty, dokumentace, komunikace v týmu)</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="card" data-i18n="github-card">
+                        <div class="card-header">
+                            <h3 class="card-title">GitHub &amp; přístup k práci</h3>
+                            <div class="card-tag"><i class="fa-brands fa-github"></i></div>
+                        </div>
+                        <div class="card-body">
+                            <p>
+                                Ukázky mé práce, experimenty a projekty najdete na mém GitHub profilu:
+                            </p>
+                            <div class="chips-row">
+                                <a class="chip" href="https://github.com/1Honza" target="_blank" rel="noreferrer">
+                                    <i class="fa-brands fa-github"></i>
+                                    <span>github.com/1Honza</span>
+                                </a>
+                            </div>
+                            <p style="margin-top:10px;">
+                                Rád své znalosti předávám dál (zkušenosti z výuky), ale zároveň se neustále učím novým věcem a technologiím.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- KONTAKT -->
+            <section class="section" id="kontakt">
+                <div class="section-header">
+                    <h2 class="section-title" data-i18n="contact-title">Kontakt</h2>
+                    <p class="section-subtitle" data-i18n="contact-subtitle">
+                        Ozvěte se mi, rád s vámi proberu možnosti spolupráce
+                    </p>
+                </div>
+
+                <div class="contact-grid">
+                    <div class="card" data-i18n="contact-card">
+                        <div class="card-header">
+                            <h3 class="card-title">Kontaktní údaje</h3>
+                            <div class="card-tag"><i class="fa-solid fa-address-card"></i></div>
+                        </div>
+                        <div class="card-body">
+                            <ul class="contact-list">
+                                <li>
+                                    <i class="fa-solid fa-user"></i>
+                                    <span><strong>Jméno:</strong> Jan Pumpr</span>
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-location-dot"></i>
+                                    <span><strong>Bydliště:</strong> Soběslav, Česká republika</span>
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-phone"></i>
+                                    <span><strong>Telefon:</strong> +420&nbsp;723&nbsp;551&nbsp;602</span>
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-envelope"></i>
+                                    <span><strong>E-mail:</strong> <a href="mailto:jpumpr@centrum.cz">jpumpr@centrum.cz</a></span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <button class="scroll-top" id="scrollTopBtn" aria-label="Zpět nahoru">
+            <i class="fa-solid fa-arrow-up"></i>
+        </button>
+    </div>
+
+    <script>
+        const scrollBtn = document.getElementById("scrollTopBtn");
+        window.addEventListener("scroll", () => {
+            if (window.scrollY > 320) {
+                scrollBtn.classList.add("visible");
+            } else {
+                scrollBtn.classList.remove("visible");
+            }
+        });
+        scrollBtn.addEventListener("click", () => {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        const langCZ = document.getElementById("lang-cz");
+        const langEN = document.getElementById("lang-en");
+
+        const translations = {
+            cz: {
+                "brand-role": "PLC & C# programátor | Traceability",
+                "nav-about": "O mně",
+                "nav-experience": "Zkušenosti",
+                "nav-skills": "Dovednosti",
+                "nav-education": "Vzdělání",
+                "nav-contact": "Kontakt",
+
+                "code-title": "Ukázka kódu",
+                "code-tag": "C#, SQL, async/await",
+                "code-description": "Níže uvádím krátkou ukázku mé práce v C#. Jedná se o část repozitáře, který demonstruje práci s databází, validaci vstupů, použití asynchronních metod a čistou architekturu. Celý kód je dostupný na GitHubu.",
+                "code-button": "Zobrazit celý kód",
+
+                "hero-badge": '<i class="fa-solid fa-microchip"></i><span>20+ let v průmyslové automatizaci a CNC</span>',
+                "hero-title": 'Programátor PLC &amp; C# <span>pro chytré výrobní linky</span>',
+                "hero-subtitle": "Jsem programátor PLC a C# s dlouholetou praxí v automatizaci, robotických linkách a traceability systémů. Spojuji zkušenosti z mechatroniky, průmyslových robotů a vývoje desktopových aplikací pro výrobní prostředí. Mým cílem je stabilní, čitelné a dobře zdokumentované řešení, které usnadní výrobu i servis.",
+                "hero-tag-1": '<i class="fa-solid fa-robot"></i><span>Robotické linky (Kawasaki, Mitsubishi)</span>',
+                "hero-tag-2": '<i class="fa-solid fa-diagram-project"></i><span>PLC – SIMATIC, Mitsubishi, Omron, Keyence</span>',
+                "hero-tag-3": '<i class="fa-solid fa-database"></i><span>Traceability &amp; MS SQL</span>',
+                "hero-tag-4": '<i class="fa-solid fa-code"></i><span>C# .NET 8, WinForm, WPF</span>',
+                "hero-btn-career": "Prohlédnout si kariéru",
+                "hero-btn-skills": "Technologie &amp; dovednosti",
+                "hero-meta-location": '<i class="fa-solid fa-location-dot"></i><span><strong>Soběslav</strong> – možnost dojezdu a spolupráce v ČR i zahraničí</span>',
+                "hero-meta-lang": '<i class="fa-solid fa-language"></i><span><strong>ČJ</strong> rodilý · <strong>AJ</strong> B1</span>',
+                "hero-card": '<div class="hero-card-icon"><i class="fa-solid fa-plug-circle-bolt"></i></div><div class="hero-card-text"><strong>Traceability &amp; průmysl 4.0</strong><span>Kompletní sledování výrobních dat, propojení s databázemi a výrobními systémy.</span></div>',
+                "hero-floating": '<span></span><span>Stabilní výroba, čitelný kód, kvalitní dokumentace.</span>',
+
+                "exp-title": "Profesní zkušenosti",
+                "exp-subtitle": "Od odborného výcviku přes testování po komplexní automatizační projekty",
+                "exp-summary-title": "Shrnutí praxe",
+                "exp-summary-tag": "PLC, C#, CNC, test technik, technická podpora",
+                "exp-summary-body":
+                    "<p>Začínal jsem jako učitel odborného výcviku pro CNC stroje, následně jsem se přesunul k programování PLC a CNC, testování výrobních linek a technické podpoře obráběcích center. Od roku 2017 se věnuji hlavně programování PLC a C#, automatizaci, robotice a traceability ve výrobě.</p>" +
+                    '<ul class="list">' +
+                    '<li><i class="fa-solid fa-check"></i><span>Komplexní řešení SW a HW – od návrhu a programování až po optimalizaci provozu.</span></li>' +
+                    '<li><i class="fa-solid fa-check"></i><span>Zkušenosti s mezinárodními projekty a komunikací s dodavateli i zákazníky.</span></li>' +
+                    '<li><i class="fa-solid fa-check"></i><span>Důraz na diagnostiku, čitelnost, dokumentaci a přenositelnost řešení.</span></li>' +
+                    "</ul>",
+                "exp-timeline-title": "Kariérní timeline",
+                "exp-timeline-tag": '<i class="fa-solid fa-briefcase"></i> od roku 2005',
+
+                "exp-mektec":
+                    '<div class="timeline-dot"></div>' +
+                    '<div class="timeline-header">' +
+                    '<div class="timeline-role">Programátor PLC, C#</div>' +
+                    '<div class="timeline-company">MEKTEC CZ s.r.o., České Budějovice</div>' +
+                    '<div class="timeline-date">06/2017 – dosud</div>' +
+                    "</div>" +
+                    '<div class="timeline-body">' +
+                    '<ul class="list">' +
+                    '<li><i class="fa-solid fa-angle-right"></i><span>Řízení a zavádění robotických linek (Kawasaki, Mitsubishi) a automatizačních aplikací.</span></li>' +
+                    '<li><i class="fa-solid fa-angle-right"></i><span>Vedení výběrových řízení a jednání s dodavateli automatizačních řešení.</span></li>' +
+                    '<li><i class="fa-solid fa-angle-right"></i><span>Programování PLC (Simatic S7 – TIA Portal, HMI, WinCC, Mitsubishi, Omron, Keyence).</span></li>' +
+                    '<li><i class="fa-solid fa-angle-right"></i><span>Vývoj C# .NET 8 aplikací (WinForm, WPF, XAML), práce s SQL a GitHubem.</span></li>' +
+                    '<li><i class="fa-solid fa-angle-right"></i><span>Traceability systém – sledování výrobních dat, integrace s MS SQL a výrobními systémy.</span></li>' +
+                    '<li><i class="fa-solid fa-angle-right"></i><span>Protokoly EtherCAT, PROFINET, EtherNET/IP, CC-Link, SLMP.</span></li>' +
+                    '<li><i class="fa-solid fa-angle-right"></i><span>Optimalizace SW a HW stávajících zařízení, tvorba projektové dokumentace, návrh a stavba rozvaděčů.</span></li>' +
+                    "</ul>" +
+                    "</div>",
+
+                "exp-kovosvit":
+                    '<div class="timeline-dot"></div>' +
+                    '<div class="timeline-header">' +
+                    '<div class="timeline-role">Technická podpora</div>' +
+                    '<div class="timeline-company">KOVOSVIT MAS, a.s., Sezimovo Ústí II</div>' +
+                    '<div class="timeline-date">10/2012 – 05/2017</div>' +
+                    "</div>" +
+                    '<div class="timeline-body">' +
+                    '<ul class="list">' +
+                    '<li><i class="fa-solid fa-angle-right"></i><span>Analýza poruch obráběcích center.</span></li>' +
+                    '<li><i class="fa-solid fa-angle-right"></i><span>Řešení softwarových, elektrických a mechanických závad.</span></li>' +
+                    '<li><i class="fa-solid fa-angle-right"></i><span>Podpora zákazníkům včetně dálkové diagnostiky (eWON).</span></li>' +
+                    '<li><i class="fa-solid fa-angle-right"></i><span>Specifikace náhradních dílů a školení servisních pracovníků.</span></li>' +
+                    "</ul>" +
+                    "</div>",
+
+                "exp-continental":
+                    '<div class="timeline-dot"></div>' +
+                    '<div class="timeline-header">' +
+                    '<div class="timeline-role">Test technik</div>' +
+                    '<div class="timeline-company">Continental Automotive s.r.o., Brandýs nad Labem</div>' +
+                    '<div class="timeline-date">11/2009 – 09/2012</div>' +
+                    "</div>" +
+                    '<div class="timeline-body">' +
+                    '<ul class="list">' +
+                    '<li><i class="fa-solid fa-angle-right"></i><span>Řešení technické dostupnosti výrobních linek pro automobilové zákazníky (BMW, Mercedes, Audi, VW, Opel, Škoda, Renault).</span></li>' +
+                    '<li><i class="fa-solid fa-angle-right"></i><span>Analýza poruch jednoúčelových strojů (JÚS) a jejich odstranění.</span></li>' +
+                    '<li><i class="fa-solid fa-angle-right"></i><span>Odlaďování SW (Victor, VisionPro, Insight, TestExec, MCD).</span></li>' +
+                    '<li><i class="fa-solid fa-angle-right"></i><span>Řešení problematiky kamer Cognex, Dataman, Omron, práce s databázemi LMN a SAP.</span></li>' +
+                    "</ul>" +
+                    "</div>",
+
+                "exp-motorjikov":
+                    '<div class="card-header">' +
+                    '<h3 class="card-title">Programování PLC a CNC</h3>' +
+                    '<div class="card-tag">Motor Jikov Fostron a.s.</div>' +
+                    '</div>' +
+                    '<div class="card-body">' +
+                    '<p><strong>Programátor PLC a CNC</strong> – Motor Jikov Fostron a.s., České Budějovice (02/2007 – 10/2009)</p>' +
+                    '<ul class="list" style="margin-top:6px;">' +
+                    '<li><i class="fa-solid fa-angle-right"></i><span>Elektroprojekční práce pro automatizaci a jednoúčelové stroje.</span></li>' +
+                    '<li><i class="fa-solid fa-angle-right"></i><span>Programování PLC (SIEMENS, MITSUBISHI, LENZE), projektování a oživování JÚS.</span></li>' +
+                    '<li><i class="fa-solid fa-angle-right"></i><span>Odlaďování a diagnostika SW.</span></li>' +
+                    '<li><i class="fa-solid fa-angle-right"></i><span>Programování CNC stroje CHIRON M800 (SINUMERIK D840, KOVOPROG 2.5D).</span></li>' +
+                    '</ul>' +
+                    '</div>',
+
+            },
+            en: {
+                "brand-role": "PLC & C# Developer | Traceability",
+
+                "nav-about": "About",
+                "nav-experience": "Experience",
+                "nav-skills": "Skills",
+                "nav-education": "Education",
+                "nav-contact": "Contact",
+
+                "code-title": "Code sample",
+                "code-tag": "C#, SQL, async/await",
+                "code-description": "Below is a short C# sample. It shows part of a repository demonstrating database work, input validation, async methods, and clean architecture. The full code is available on GitHub.",
+                "code-button": "View full code",
+
+
+                "hero-badge": '<i class="fa-solid fa-microchip"></i><span>20+ years in industrial automation and CNC</span>',
+                "hero-title": 'PLC &amp; C# Developer <span>for smart production lines</span>',
+                "hero-subtitle":
+                    "I’m a PLC and C# developer with extensive experience in automation, robotic production lines, and traceability systems. I combine a background in mechatronics, industrial robots, and desktop applications for manufacturing environments. My goal is a stable, readable, and well‑documented solution that simplifies both production and maintenance.",
+                "hero-tag-1": '<i class="fa-solid fa-robot"></i><span>Robotic lines (Kawasaki, Mitsubishi)</span>',
+                "hero-tag-2": '<i class="fa-solid fa-diagram-project"></i><span>PLC – SIMATIC, Mitsubishi, Omron, Keyence</span>',
+                "hero-tag-3": '<i class="fa-solid fa-database"></i><span>Traceability &amp; MS SQL</span>',
+                "hero-tag-4": '<i class="fa-solid fa-code"></i><span>C# .NET 8, WinForm, WPF</span>',
+                "hero-btn-career": "View career timeline",
+                "hero-btn-skills": "Technologies &amp; skills",
+                "hero-meta-location": '<i class="fa-solid fa-location-dot"></i><span><strong>Soběslav, Czech Republic</strong> – willing to travel and work on-site or remotely</span>',
+                "hero-meta-lang": '<i class="fa-solid fa-language"></i><span><strong>Czech</strong> native · <strong>English</strong> B1</span>',
+                "hero-card":
+                    '<div class="hero-card-icon"><i class="fa-solid fa-plug-circle-bolt"></i></div>' +
+                    '<div class="hero-card-text"><strong>Traceability &amp; Industry 4.0</strong><span>End-to-end production data tracking, integration with databases and manufacturing systems.</span></div>',
+                "hero-floating": '<span></span><span>Stable production, readable code, solid documentation.</span>',
+
+                "exp-title": "Professional experience",
+                "exp-subtitle": "From hands-on training and testing to complex automation projects",
+                "exp-summary-title": "Career summary",
+                "exp-summary-tag": "PLC, C#, CNC, testing, technical support",
+                "exp-summary-body":
+                    "<p>I started as a vocational training instructor for CNC machines, then moved into PLC and CNC programming, production line testing, and technical support for machining centres. Since 2017 I have primarily focused on PLC and C# development, automation, robotics, and traceability in manufacturing.</p>" +
+                    '<ul class="list">' +
+                    '<li><i class="fa-solid fa-check"></i><span>End-to-end software and hardware solutions – from concept and programming to production optimization.</span></li>' +
+                    '<li><i class="fa-solid fa-check"></i><span>Experience in international projects and communication with suppliers and customers.</span></li>' +
+                    '<li><i class="fa-solid fa-check"></i><span>Strong focus on diagnostics, code readability, documentation, and maintainability.</span></li>' +
+                    "</ul>",
+
+                "exp-timeline-title": "Career timeline",
+                "exp-timeline-tag": '<i class="fa-solid fa-briefcase"></i> since 2005',
+
+                "exp-mektec":
+                    '<div class="timeline-dot"></div>' +
+                    '<div class="timeline-header">' +
+                    '<div class="timeline-role">PLC &amp; C# Developer</div>' +
+                    '<div class="timeline-company">MEKTEC CZ s.r.o., České Budějovice</div>' +
+                    '<div class="timeline-date">06/2017 – present</div>' +
+                    '</div>' +
+                    '<div class="timeline-body">' +
+                    '<ul class="list">' +
+                    '<li><i class="fa-solid fa-angle-right"></i><span>Implementation and control of new robotic lines (Kawasaki, Mitsubishi) and automation applications.</span></li>' +
+                    '<li><i class="fa-solid fa-angle-right"></i><span>Leading tenders and negotiations with automation solution suppliers.</span></li>' +
+                    '<li><i class="fa-solid fa-angle-right"></i><span>PLC programming (Simatic S7 – TIA Portal, HMI, WinCC, Mitsubishi, Omron, Keyence).</span></li>' +
+                    '<li><i class="fa-solid fa-angle-right"></i><span>Development of C# .NET 8 applications (WinForm, WPF, XAML), working with SQL and GitHub.</span></li>' +
+                    '<li><i class="fa-solid fa-angle-right"></i><span>Traceability systems – tracking production data and integrating with MS SQL and manufacturing systems.</span></li>' +
+                    '<li><i class="fa-solid fa-angle-right"></i><span>Industrial communication protocols: EtherCAT, PROFINET, EtherNET/IP, CC-Link, SLMP.</span></li>' +
+                    '<li><i class="fa-solid fa-angle-right"></i><span>Optimization of existing equipment (SW &amp; HW), project documentation, design and assembly of electrical cabinets.</span></li>' +
+                    '</ul>' +
+                    '</div>',
+
+                "exp-kovosvit":
+                    '<div class="timeline-dot"></div>' +
+                    '<div class="timeline-header">' +
+                    '<div class="timeline-role">Technical Support Engineer</div>' +
+                    '<div class="timeline-company">KOVOSVIT MAS, a.s., Sezimovo Ústí II</div>' +
+                    '<div class="timeline-date">10/2012 – 05/2017</div>' +
+                    '</div>' +
+                    '<div class="timeline-body">' +
+                    '<ul class="list">' +
+                    '<li><i class="fa-solid fa-angle-right"></i><span>Analysis of failures on machining centres produced by KOVOSVIT MAS.</span></li>' +
+                    '<li><i class="fa-solid fa-angle-right"></i><span>Troubleshooting software, electrical, and mechanical issues.</span></li>' +
+                    '<li><i class="fa-solid fa-angle-right"></i><span>Customer support including remote diagnostics using eWON and other tools.</span></li>' +
+                    '<li><i class="fa-solid fa-angle-right"></i><span>Spare parts specification and training of service technicians.</span></li>' +
+                    '</ul>' +
+                    '</div>',
+
+                "exp-continental":
+                    '<div class="timeline-dot"></div>' +
+                    '<div class="timeline-header">' +
+                    '<div class="timeline-role">Test Technician</div>' +
+                    '<div class="timeline-company">Continental Automotive s.r.o., Brandýs nad Labem</div>' +
+                    '<div class="timeline-date">11/2009 – 09/2012</div>' +
+                    '</div>' +
+                    '<div class="timeline-body">' +
+                    '<ul class="list">' +
+                    '<li><i class="fa-solid fa-angle-right"></i><span>Ensuring technical availability of production lines for instrument clusters and climate control units (BMW, Mercedes, Audi, VW, Opel, Škoda, Renault).</span></li>' +
+                    '<li><i class="fa-solid fa-angle-right"></i><span>Failure analysis and troubleshooting of one-purpose machines (JÚS).</span></li>' +
+                    '<li><i class="fa-solid fa-angle-right"></i><span>Debugging software (Victor, VisionPro, Insight, TestExec, MCD).</span></li>' +
+                    '<li><i class="fa-solid fa-angle-right"></i><span>Working with camera systems (Cognex, Dataman, Omron) and databases (LMN, SAP).</span></li>' +
+                    '</ul>' +
+                    '</div>',
+
+                "exp-motorjikov":
+                    '<div class="card-header">' +
+                    '<h3 class="card-title">PLC &amp; CNC Programming</h3>' +
+                    '<div class="card-tag">Motor Jikov Fostron a.s.</div>' +
+                    '</div>' +
+                    '<div class="card-body">' +
+                    '<p><strong>PLC &amp; CNC Programmer</strong> – Motor Jikov Fostron a.s., České Budějovice (02/2007 – 10/2009)</p>' +
+                    '<ul class="list" style="margin-top:6px;">' +
+                    '<li><i class="fa-solid fa-angle-right"></i><span>Electrical design for automation and special-purpose machines.</span></li>' +
+                    '<li><i class="fa-solid fa-angle-right"></i><span>PLC programming (SIEMENS, MITSUBISHI, LENZE), design and commissioning of one-purpose machines.</span></li>' +
+                    '<li><i class="fa-solid fa-angle-right"></i><span>Software debugging and diagnostics.</span></li>' +
+                    '<li><i class="fa-solid fa-angle-right"></i><span>CNC programming for CHIRON M800 with SINUMERIK D840 (KOVOPROG 2.5D – milling, drilling, tapping).</span></li>' +
+                    '</ul>' +
+                    '</div>',
+
+                "exp-teaching":
+                    '<div class="card-header">' +
+                    '<h3 class="card-title">Teaching &amp; vocational training</h3>' +
+                    '<div class="card-tag">VOŠ, SŠ – COP Sezimovo Ústí II</div>' +
+                    '</div>' +
+                    '<div class="card-body">' +
+                    '<p><strong>Vocational Training Instructor (Electrical)</strong> – CNC machine mechanics (10/2005 – 01/2007)</p>' +
+                    '<ul class="list" style="margin-top:6px;">' +
+                    '<li><i class="fa-solid fa-angle-right"></i><span>Teaching control and regulation (automation), sensors and transducers.</span></li>' +
+                    '<li><i class="fa-solid fa-angle-right"></i><span>Principles of programmable controllers, relay logic, controllers, and flip-flops.</span></li>' +
+                    '<li><i class="fa-solid fa-angle-right"></i><span>Handling I/O on CNC machines, electrical parameters, and signal types.</span></li>' +
+                    '<li><i class="fa-solid fa-angle-right"></i><span>Software creation, machine data (SINUMERIK, PHILIPS), drives, servo systems, HW and SW.</span></li>' +
+                    '</ul>' +
+                    '</div>',
+
+                "skills-title": "Technologies &amp; skills",
+                "skills-subtitle": "PLC, software development, databases, diagnostics, and industrial communication",
+                "skills-stack-title": "Technical stack",
+                "skills-stack-tag": '<i class="fa-solid fa-gears"></i> industrial &amp; software',
+
+                "skills-plc":
+                    '<div class="skill-card-header">' +
+                    '<div class="skill-card-title">PLC &amp; HMI</div>' +
+                    '<span class="card-tag" style="font-size:10px;">SIMATIC, Mitsubishi, Omron…</span>' +
+                    '</div>' +
+                    '<div class="skill-card-body">' +
+                    '<ul class="list">' +
+                    '<li><i class="fa-solid fa-circle"></i><span>Siemens: TIA Portal 16, STEP 7, WinCC, LOGO!Soft, MicroWin</span></li>' +
+                    '<li><i class="fa-solid fa-circle"></i><span>Mitsubishi: GX Works2, GX Works3</span></li>' +
+                    '<li><i class="fa-solid fa-circle"></i><span>Omron, Keyence, ProFace, LENZE, SMC</span></li>' +
+                    '</ul>' +
+                    '</div>',
+
+                "skills-dev":
+                    '<div class="skill-card-header">' +
+                    '<div class="skill-card-title">Programming &amp; software development</div>' +
+                    '<span class="card-tag" style="font-size:10px;">C# .NET, Python…</span>' +
+                    '</div>' +
+                    '<div class="skill-card-body">' +
+                    '<ul class="list">' +
+                    '<li><i class="fa-solid fa-circle"></i><span>C# .NET 8, WinForm, WPF, XAML</span></li>' +
+                    '<li><i class="fa-solid fa-circle"></i><span>Python, SQL, MS SQL Server (SSMS)</span></li>' +
+                    '<li><i class="fa-solid fa-circle"></i><span>Previously: C/C++, Basic, Visual Basic, HTML</span></li>' +
+                    '<li><i class="fa-solid fa-circle"></i><span>Development of in-house desktop applications for production environments</span></li>' +
+                    '</ul>' +
+                    '</div>',
+
+                "skills-trace":
+                    '<div class="skill-card-header">' +
+                    '<div class="skill-card-title">Traceability &amp; databases</div>' +
+                    '<span class="card-tag" style="font-size:10px;">manufacturing processes</span>' +
+                    '</div>' +
+                    '<div class="skill-card-body">' +
+                    '<ul class="list">' +
+                    '<li><i class="fa-solid fa-circle"></i><span>Traceability solutions with MS SQL – tracking processes, operations, and responsible operators</span></li>' +
+                    '<li><i class="fa-solid fa-circle"></i><span>Integration with manufacturing systems and databases</span></li>' +
+                    '</ul>' +
+                    '</div>',
+
+                "skills-proto":
+                    '<div class="skill-card-header">' +
+                    '<div class="skill-card-title">Communication protocols</div>' +
+                    '<span class="card-tag" style="font-size:10px;">industrial networks</span>' +
+                    '</div>' +
+                    '<div class="skill-card-body">' +
+                    '<ul class="list">' +
+                    '<li><i class="fa-solid fa-circle"></i><span>EtherCAT, PROFINET</span></li>' +
+                    '<li><i class="fa-solid fa-circle"></i><span>EtherNET/IP, CC-Link, SLMP</span></li>' +
+                    '<li><i class="fa-solid fa-circle"></i><span>TCP/IP, network topologies</span></li>' +
+                    '</ul>' +
+                    '</div>',
+
+                "skills-vision":
+                    '<div class="skill-card-header">' +
+                    '<div class="skill-card-title">Machine vision systems</div>' +
+                    '<span class="card-tag" style="font-size:10px;">Cognex, Omron</span>' +
+                    '</div>' +
+                    '<div class="skill-card-body">' +
+                    '<ul class="list">' +
+                    '<li><i class="fa-solid fa-circle"></i><span>Cognex, Dataman, Omron, Keyence</span></li>' +
+                    '<li><i class="fa-solid fa-circle"></i><span>Insight, TestExec, MCD, VisionPro, Victor</span></li>' +
+                    '</ul>' +
+                    '</div>',
+
+                "skills-tools":
+                    '<div class="skill-card-header">' +
+                    '<div class="skill-card-title">Operating systems &amp; tools</div>' +
+                    '<span class="card-tag" style="font-size:10px;">development &amp; engineering</span>' +
+                    '</div>' +
+                    '<div class="skill-card-body">' +
+                    '<ul class="list">' +
+                    '<li><i class="fa-solid fa-circle"></i><span>Windows, Linux (Raspbian, Raspberry Pi)</span></li>' +
+                    '<li><i class="fa-solid fa-circle"></i><span>MS Office, Visual Studio 2022, PyCharm 2020</span></li>' +
+                    '<li><i class="fa-solid fa-circle"></i><span>AI Copilot GitHub, ProfiCad, AutoCAD</span></li>' +
+                    '</ul>' +
+                    '</div>',
+
+                "skills-diagnostics":
+                    '<div class="skill-card-header">' +
+                    '<div class="skill-card-title">Diagnostics &amp; measurement</div>' +
+                    '<span class="card-tag" style="font-size:10px;">mechatronics</span>' +
+                    '</div>' +
+                    '<div class="skill-card-body">' +
+                    '<ul class="list">' +
+                    '<li><i class="fa-solid fa-circle"></i><span>Electrical equipment measurement and diagnostics</span></li>' +
+                    '<li><i class="fa-solid fa-circle"></i><span>Control and regulation of dynamic systems</span></li>' +
+                    '<li><i class="fa-solid fa-circle"></i><span>Control of asynchronous and synchronous motors</span></li>' +
+                    '</ul>' +
+                    '</div>',
+
+                "skills-soft":
+                    '<div class="skill-card-header">' +
+                    '<div class="skill-card-title">Personal qualities</div>' +
+                    '<span class="card-tag" style="font-size:10px;">teamwork &amp; reliability</span>' +
+                    '</div>' +
+                    '<div class="skill-card-body">' +
+                    '<ul class="list">' +
+                    '<li><i class="fa-solid fa-circle"></i><span>Time flexibility and strong willingness to learn new technologies</span></li>' +
+                    '<li><i class="fa-solid fa-circle"></i><span>Ability to work independently and as part of a team, good communication and organisational skills</span></li>' +
+                    '<li><i class="fa-solid fa-circle"></i><span>Confident working with technical documentation</span></li>' +
+                    '</ul>' +
+                    '</div>',
+
+                "skills-cert":
+                    '<div class="skill-card-header">' +
+                    '<div class="skill-card-title">Authorisations &amp; driving</div>' +
+                    '<span class="card-tag" style="font-size:10px;">safety</span>' +
+                    '</div>' +
+                    '<div class="skill-card-body">' +
+                    '<ul class="list">' +
+                    '<li><i class="fa-solid fa-circle"></i><span>NV 194/2022 (formerly Decree 50/§6 – electrical qualification)</span></li>' +
+                    '<li><i class="fa-solid fa-circle"></i><span>Driving licence category B – active driver</span></li>' +
+                    '</ul>' +
+                    '</div>',
+
+                "edu-title": "Education",
+                "edu-subtitle": "Strong background in mechatronics, automation, and computer systems",
+
+                "edu-vos":
+                    '<div class="card-header">' +
+                    '<h3 class="card-title">Higher Professional Education</h3>' +
+                    '<div class="card-tag">Higher Vocational School Jihlava (2003–2005)</div>' +
+                    '</div>' +
+                    '<div class="card-body">' +
+                    '<p><strong>Field: Computer Systems</strong></p>' +
+                    '<ul class="list" style="margin-top:6px;">' +
+                    '<li><i class="fa-solid fa-angle-right"></i><span>Hardware, software, TCP/IP protocols, network topologies</span></li>' +
+                    '<li><i class="fa-solid fa-angle-right"></i><span>Operating systems: Windows, Linux, MS Office</span></li>' +
+                    '<li><i class="fa-solid fa-angle-right"></i><span>Programming in C/C++ and HTML</span></li>' +
+                    '<li><i class="fa-solid fa-angle-right"></i><span>PLC/IPLC – functions, control, programming (SIMATIC)</span></li>' +
+                    '<li><i class="fa-solid fa-angle-right"></i><span>Processor technology, robotics, integrated and distributed systems</span></li>' +
+                    '</ul>' +
+                    '</div>',
+
+                "edu-ss":
+                    '<div class="card-header">' +
+                    '<h3 class="card-title">Secondary Education</h3>' +
+                    '<div class="card-tag">VOŠ, SŠ – COP Sezimovo Ústí II (1999–2003)</div>' +
+                    '</div>' +
+                    '<div class="card-body">' +
+                    '<p><strong>Field: Mechatronics, Automation</strong></p>' +
+                    '<ul class="list" style="margin-top:6px;">' +
+                    '<li><i class="fa-solid fa-angle-right"></i><span>Electrical equipment measurement and diagnostics</span></li>' +
+                    '<li><i class="fa-solid fa-angle-right"></i><span>Control and regulation of dynamic systems</span></li>' +
+                    '<li><i class="fa-solid fa-angle-right"></i><span>Control of asynchronous and synchronous motors</span></li>' +
+                    '<li><i class="fa-solid fa-angle-right"></i><span>Digital electronics, A/D and D/A converters, servo drives</span></li>' +
+                    '<li><i class="fa-solid fa-angle-right"></i><span>Programming in Basic and Visual Basic</span></li>' +
+                    '<li><i class="fa-solid fa-angle-right"></i><span>PLC programming (SIMATIC, OMRON, FESTO, TWIDO)</span></li>' +
+                    '<li><i class="fa-solid fa-angle-right"></i><span>Coordinate systems, robot control and programming</span></li>' +
+                    '</ul>' +
+                    '</div>',
+
+                "lang-title": "Languages & GitHub",
+                "lang-subtitle": "What else I can offer",
+
+                "lang-card":
+                    '<div class="card-header">' +
+                    '<h3 class="card-title">Language skills</h3>' +
+                    '<div class="card-tag"><i class="fa-solid fa-language"></i></div>' +
+                    '</div>' +
+                    '<div class="card-body">' +
+                    '<ul class="list">' +
+                    '<li><i class="fa-solid fa-angle-right"></i><span><strong>Czech</strong> – native speaker</span></li>' +
+                    '<li><i class="fa-solid fa-angle-right"></i><span><strong>English</strong> – B1 level (technical texts, documentation, team communication)</span></li>' +
+                    '</ul>' +
+                    '</div>',
+
+                "github-card":
+                    '<div class="card-header">' +
+                    '<h3 class="card-title">GitHub &amp; work approach</h3>' +
+                    '<div class="card-tag"><i class="fa-brands fa-github"></i></div>' +
+                    '</div>' +
+                    '<div class="card-body">' +
+                    '<p>You can find examples of my work, experiments, and projects on my GitHub profile:</p>' +
+                    '<div class="chips-row">' +
+                    '<a class="chip" href="https://github.com/1Honza" target="_blank" rel="noreferrer">' +
+                    '<i class="fa-brands fa-github"></i><span>github.com/1Honza</span></a></div>' +
+                    '<p style="margin-top:10px;">I enjoy sharing knowledge (including teaching experience) and continuously learning new tools and technologies.</p>' +
+                    '</div>',
+
+                "contact-title": "Contact",
+                "contact-subtitle": "Feel free to reach out – I’ll be happy to discuss potential opportunities",
+
+                "contact-card":
+                    '<div class="card-header">' +
+                    '<h3 class="card-title">Contact details</h3>' +
+                    '<div class="card-tag"><i class="fa-solid fa-address-card"></i></div>' +
+                    '</div>' +
+                    '<div class="card-body">' +
+                    '<ul class="contact-list">' +
+                    '<li><i class="fa-solid fa-user"></i><span><strong>Name:</strong> Jan Pumpr</span></li>' +
+                    '<li><i class="fa-solid fa-location-dot"></i><span><strong>Location:</strong> Soběslav, Czech Republic</span></li>' +
+                    '<li><i class="fa-solid fa-phone"></i><span><strong>Phone:</strong> +420&nbsp;723&nbsp;551&nbsp;602</span></li>' +
+                    '<li><i class="fa-solid fa-envelope"></i><span><strong>E-mail:</strong> <a href="mailto:jpumpr@centrum.cz">jpumpr@centrum.cz</a></span></li>' +
+                    '</ul>' +
+                    '</div>'
+            }
+        };
+
+
+            window.translations = translations;
+
+            // uložíme originální strukturu pro každý element s data-i18n (provedeme jednou)
+            function cacheOriginalI18n() {
+                document.querySelectorAll("[data-i18n]").forEach(el => {
+                    if (!el.dataset.i18nOrig) el.dataset.i18nOrig = el.innerHTML;
+                });
+            }
+
+            // obnoví uloženou originální strukturu (před aplikací nového jazyka)
+            function restoreOriginalI18n() {
+                document.querySelectorAll("[data-i18n]").forEach(el => {
+                    if (el.dataset.i18nOrig) el.innerHTML = el.dataset.i18nOrig;
+                });
+            }
+
+            function getDepth(el) {
+                let d = 0, p = el;
+            while (p) {d++; p = p.parentElement; }
+                return d;
+            }
+
+            function setLanguage(lang) {
+        const map = (window.translations && window.translations[lang]) ? window.translations[lang] : window.translations && window.translations.cz;
+            if (!map) {
+                console.error("Překlady nenalezeny:", lang);
+                return;
+            }
+
+            // 1) obnovíme originální DOM (aby znovu existovaly všechny data-i18n)
+            restoreOriginalI18n();
+
+            // 2) vezmeme všechny prvky s data-i18n, seřadíme od nejhlubších k rodičům
+            const elements = Array.from(document.querySelectorAll("[data-i18n]"));
+        elements.sort((a, b) => getDepth(b) - getDepth(a));
+
+        // 3) aplikujeme překlady — pokud hodnota obsahuje HTML, použijeme innerHTML,
+        //    jinak bezpečně nastavíme textContent (zabrání injektování HTML tam, kde není)
+        elements.forEach(el => {
+            const key = el.getAttribute("data-i18n");
+            const value = map[key];
+            if (value === undefined) return;
+
+            const valueContainsHTML = /<[^>]+>/.test(value);
+            if (valueContainsHTML) {
+                el.innerHTML = value;
+            } else {
+                el.textContent = value;
+            }
+        });
+
+            document.documentElement.lang = (lang === "cz" ? "cs" : "en");
+}
+
+            document.addEventListener('DOMContentLoaded', () => {
+
+            // cache originálů IN TIME OF FIRST LOAD
+                cacheOriginalI18n();
+
+            // scroll-top tlačítko
+            const scrollBtn = document.getElementById("scrollTopBtn");
+            if (scrollBtn) {
+                window.addEventListener("scroll", () => {
+                    if (window.scrollY > 320) {
+                        scrollBtn.classList.add("visible");
+                    } else {
+                        scrollBtn.classList.remove("visible");
+                    }
+                });
+            scrollBtn.addEventListener("click", () => {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            });
+        } else {
+                console.warn("scrollTopBtn nenalezen");
+        }
+
+            // jazyková přepínací tlačítka
+            const langCZ = document.getElementById("lang-cz");
+            const langEN = document.getElementById("lang-en");
+
+            if (!langCZ || !langEN) {
+                console.error("Elementy pro přepínání jazyka (lang-cz / lang-en) nebyly nalezeny.");
+            return;
+        }
+
+        const safeSetLanguage = (lang) => {
+            try {
+                setLanguage(lang);
+            // aktualizovat Prism pokud je přítomen
+            if (window.Prism && typeof Prism.highlightAll === "function") {
+                Prism.highlightAll();
+                }
+            } catch (err) {
+                console.error("Chyba při volání setLanguage:", err);
+            }
+        };
+
+        langCZ.addEventListener("click", () => safeSetLanguage("cz"));
+        langEN.addEventListener("click", () => safeSetLanguage("en"));
+});
+
+</script>   
+</body>
+</html>
