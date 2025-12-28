@@ -823,7 +823,7 @@
                     <div class="hero-badge-row">
                         <div class="hero-badge" data-i18n="hero-badge">
                             <i class="fa-solid fa-microchip"></i>
-                            <span>20+ let v průmyslové automatizaci a CNC</span>
+                            <span>20+ let v průmyslové automatizaci</span>
                         </div>
                     </div>
 
@@ -1445,7 +1445,7 @@ public static async Task<IEnumerable<Defect>> GetAllAsync(string tableName, stri
                 "code-description": "Níže uvádím krátkou ukázku mé práce v C#. Jedná se o část repozitáře, který demonstruje práci s databází, validaci vstupů, použití asynchronních metod a čistou architekturu. Celý kód je dostupný na GitHubu.",
                 "code-button": "Zobrazit celý kód",
 
-                "hero-badge": '<i class="fa-solid fa-microchip"></i><span>20+ let v průmyslové automatizaci a CNC</span>',
+                "hero-badge": '<i class="fa-solid fa-microchip"></i><span>20+ let v průmyslové automatizaci</span>',
                 "hero-title": 'Programátor PLC &amp; C# <span>pro chytré výrobní linky</span>',
                 "hero-subtitle": "Jsem programátor PLC a C# s dlouholetou praxí v automatizaci, robotických linkách a traceability systémů. Spojuji zkušenosti z mechatroniky, průmyslových robotů a vývoje desktopových aplikací pro výrobní prostředí. Mým cílem je stabilní, čitelné a dobře zdokumentované řešení, které usnadní výrobu i servis.",
                 "hero-tag-1": '<i class="fa-solid fa-robot"></i><span>Robotické linky (Kawasaki, Mitsubishi)</span>',
@@ -1555,7 +1555,7 @@ public static async Task<IEnumerable<Defect>> GetAllAsync(string tableName, stri
                 "code-button": "View full code",
 
 
-                "hero-badge": '<i class="fa-solid fa-microchip"></i><span>20+ years in industrial automation and CNC</span>',
+                "hero-badge": '<i class="fa-solid fa-microchip"></i><span>20+ years in industrial automation</span>',
                 "hero-title": 'PLC &amp; C# Developer <span>for smart production lines</span>',
                 "hero-subtitle":
                     "I’m a PLC and C# developer with extensive experience in automation, robotic production lines, and traceability systems. I combine a background in mechatronics, industrial robots, and desktop applications for manufacturing environments. My goal is a stable, readable, and well‑documented solution that simplifies both production and maintenance.",
@@ -1875,7 +1875,7 @@ public static async Task<IEnumerable<Defect>> GetAllAsync(string tableName, stri
 
             window.translations = translations;
 
-            // uložíme originální strukturu pro každý element s data-i18n (provedeme jednou)
+            // uloží originální strukturu pro každý element s data-i18n (provede jednou)
             function cacheOriginalI18n() {
                 document.querySelectorAll("[data-i18n]").forEach(el => {
                     if (!el.dataset.i18nOrig) el.dataset.i18nOrig = el.innerHTML;
@@ -1902,15 +1902,15 @@ public static async Task<IEnumerable<Defect>> GetAllAsync(string tableName, stri
                 return;
             }
 
-            // 1) obnovíme originální DOM (aby znovu existovaly všechny data-i18n)
+            // 1) obnoví originální DOM (aby znovu existovaly všechny data-i18n)
             restoreOriginalI18n();
 
-            // 2) vezmeme všechny prvky s data-i18n, seřadíme od nejhlubších k rodičům
+            // 2) vezmeme všechny prvky s data-i18n, seřadí od nejhlubších k rodičům
             const elements = Array.from(document.querySelectorAll("[data-i18n]"));
         elements.sort((a, b) => getDepth(b) - getDepth(a));
 
-        // 3) aplikujeme překlady — pokud hodnota obsahuje HTML, použijeme innerHTML,
-        //    jinak bezpečně nastavíme textContent (zabrání injektování HTML tam, kde není)
+        // 3) aplikuje překlady — pokud hodnota obsahuje HTML, použije innerHTML,
+        //    jinak bezpečně nastaví textContent (zabrání injektování HTML tam, kde není)
         elements.forEach(el => {
             const key = el.getAttribute("data-i18n");
             const value = map[key];
