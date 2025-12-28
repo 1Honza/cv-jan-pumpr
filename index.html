@@ -1322,129 +1322,64 @@ public static async Task<IEnumerable<Defect>> GetAllAsync(string tableName, stri
                     </div>
                 </div>
 
-                <!-- Nahraď stávající blok galerie v sekci #dovednosti tímto blokem.
-     Tento skript dynamicky vyhledá vhodné obrázky na Wikimedia Commons přes jejich API,
-     doplní URL obrázku a základní atribuci (autor + licence). Zkontroluj prosím výsledky
-     přímo na stránkách Commons před publikací. -->
-<!-- Galerie: oficiální odkazy + hledání obrázků na Commons -->
-<div class="card" aria-label="Hardware & HMI ukázky">
-  <div class="card-header">
-    <h3 class="card-title">Ukázky zařízení a HMI</h3>
-    <div class="card-tag">Keyence, Mitsubishi, Siemens, Pro-Face</div>
-  </div>
-  <div class="card-body">
-    <p style="margin-bottom:10px; color:var(--text-muted); font-size:13px;">
-      Kliknutím otevřete oficiální stránky výrobce. Obrázky se načítají z Wikimedia Commons (pokud jsou dostupné) — ověřte prosím licence před publikací.
-    </p>
+                
+                <!-- Galerie: lokální obrázky z /Images -->
+                <div class="card" aria-label="Hardware & HMI ukázky">
+                    <div class="card-header">
+                        <h3 class="card-title">Ukázky zařízení a HMI</h3>
+                        <div class="card-tag">Keyence, Mitsubishi, Siemens, Pro-Face</div>
+                    </div>
+                    <div class="card-body">
+                        <p style="margin-bottom:10px; color:var(--text-muted); font-size:13px;">
+                            Obrázky níže jsou ukázky zařízení a HMI používané v praxi. Všechny jsou načítány pouze ze složky <code>Images</code>.
+                        </p>
 
-    <div class="hardware-grid" id="hwGallery">
-        <a class="hw-item" data-query="Keyence" data-official="Images/Keyence.jpg" target="_blank" rel="noreferrer" aria-label="Keyence – info">
-            <div class="hw-title">Keyence</div>
-            <img alt="Keyence" loading="lazy" decoding="async" src="Images/Keyence.jpg">
-            <div class="hw-title">Keyence</div>            
-            <div class="hw-attrib"><small>Načítání…</small></div>
-        </a>
+                        <div class="hardware-grid" id="hwGallery">
+                            <a class="hw-item" href="Images/Keyence.jpg" target="_blank" rel="noreferrer" aria-label="Keyence – detail">
+                                <div class="hw-title">Keyence</div>
+                                <img alt="Keyence" loading="lazy" decoding="async" src="Images/Keyence.jpg">
+                                <div class="hw-title">Keyence</div>
+                                <div class="hw-attrib"><small>Lokální foto: Images/Keyence.jpg</small></div>
+                            </a>
 
-      <a class="hw-item" data-query="Mitsubishi" data-official="Images/FX5.jpg" target="_blank" rel="noreferrer" aria-label="Mitsubishi – info">
-          <div class="hw-title">Mitsubishi PLC</div>
-          <img alt="Mitsubishi" loading="lazy" decoding="async" src="Images/Keyence.jpg">
-          <div class="hw-title">Mitsubishi</div>
-          <div class="hw-attrib"><small>Načítání…</small></div>
-      </a>
+                            <a class="hw-item" href="Images/FX5.jpg" target="_blank" rel="noreferrer" aria-label="Mitsubishi PLC – detail">
+                                <div class="hw-title">Mitsubishi PLC</div>
+                                <img alt="Mitsubishi PLC" loading="lazy" decoding="async" src="Images/FX5.jpg">
+                                <div class="hw-title">Mitsubishi PLC</div>
+                                <div class="hw-attrib"><small>Lokální foto: Images/FX5.jpg</small></div>
+                            </a>
 
-      <a class="hw-item" data-query="Siemens SIMATIC" data-official="Images/Simatic_S1500.jpg" target="_blank" rel="noreferrer" aria-label="Siemens – info">
-          <div class="hw-title">Siemens SIMATIC</div>
-          <img alt="Simatic" loading="lazy" decoding="async" src="Images/Simatic_S1500.jpg">
-          <div class="hw-title">Siemens Simatic</div>
-          <div class="hw-attrib"><small>Načítání…</small></div>
-      </a>
+                            <a class="hw-item" href="Images/Simatic_S1500.jpg" target="_blank" rel="noreferrer" aria-label="Siemens SIMATIC – detail">
+                                <div class="hw-title">Siemens SIMATIC</div>
+                                <img alt="Siemens SIMATIC" loading="lazy" decoding="async" src="Images/Simatic_S1500.jpg">
+                                <div class="hw-title">Siemens SIMATIC</div>
+                                <div class="hw-attrib"><small>Lokální foto: Images/Simatic_S1500.jpg</small></div>
+                            </a>
 
-      <a class="hw-item" data-query="Pro-face" data-official="Images/Pro-face.jpg" target="_blank" rel="noreferrer" aria-label="Pro-face – info">
-          <div class="hw-title">Pro-face</div>
-          <img alt="Pro-face" loading="lazy" decoding="async" src="Images/Pro-face.jpg">
-          <div class="hw-title">Pro-Face</div>
-          <div class="hw-attrib"><small>Načítání…</small></div>
-      </a>
+                            <a class="hw-item" href="Images/Pro-face.jpg" target="_blank" rel="noreferrer" aria-label="Pro-face – detail">
+                                <div class="hw-title">Pro-face</div>
+                                <img alt="Pro-face HMI" loading="lazy" decoding="async" src="Images/Pro-face.jpg">
+                                <div class="hw-title">Pro-face</div>
+                                <div class="hw-attrib"><small>Lokální foto: Images/Pro-face.jpg</small></div>
+                            </a>
 
-      <a class="hw-item" data-query="Siemens HMI" data-official="Images/HMI_Simatic.jpg" target="_blank" rel="noreferrer" aria-label="Siemens HMI – info">
-        <div class="hw-title">Simatic HMI</div>
-        <img alt="Simatic HMI" loading="lazy" decoding="async" src="Images/HMI_Simatic.jpg">
-        <div class="hw-title">Simatic HMI</div>
-        <div class="hw-attrib"><small>Načítání…</small></div>
-      </a>
+                            <a class="hw-item" href="Images/HMI_Simatic.jpg" target="_blank" rel="noreferrer" aria-label="Siemens HMI – detail">
+                                <div class="hw-title">Simatic HMI</div>
+                                <img alt="Simatic HMI" loading="lazy" decoding="async" src="Images/HMI_Simatic.jpg">
+                                <div class="hw-title">Simatic HMI</div>
+                                <div class="hw-attrib"><small>Lokální foto: Images/HMI_Simatic.jpg</small></div>
+                            </a>
 
-      <a class="hw-item" data-query="Mitsubishi GOT" data-official="Images/HMI_GOT.jpg" target="_blank" rel="noreferrer" aria-label="Mitsubishi GOT – info">
-        <div class="hw-title">Mitsubishi HMI</div>
-        <img alt="HMI GOT" loading="lazy" decoding="async" src="Images/HMI_GOT.jpg">
-        <div class="hw-title">HMI GOT </div>
-        <div class="hw-attrib"><small>Načítání…</small></div>
-      </a>
-    </div>
-
-    <script>
-      (function() {
-        const items = Array.from(document.querySelectorAll('#hwGallery .hw-item'));
-        if (!items.length) return;
-
-        const apiBase = 'https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=1&prop=imageinfo&iiprop=url|extmetadata';
-        const placeholder = src => src || 'https://via.placeholder.com/320x180?text=Image+not+found';
-
-        function pickFirstPage(data) {
-          if (!data || !data.query || !data.query.pages) return null;
-          const pages = Object.values(data.query.pages);
-          return pages.length ? pages[0] : null;
-        }
-
-        async function fetchImageData(query) {
-          try {
-            const res = await fetch(apiBase + '&gsrsearch=' + encodeURIComponent(query));
-            if (!res.ok) return null;
-            const json = await res.json();
-            const page = pickFirstPage(json);
-            if (!page || !page.imageinfo) return null;
-            const ii = page.imageinfo[0];
-            const meta = ii.extmetadata || {};
-            return {
-              imageUrl: ii.url || '',
-              filePage: 'https://commons.wikimedia.org/wiki/' + encodeURIComponent(page.title),
-              artist: (meta.Artist && meta.Artist.value) || '',
-              licenseName: (meta.LicenseShortName && meta.LicenseShortName.value) || '',
-              licenseUrl: (meta.LicenseUrl && meta.LicenseUrl.value) || ''
-            };
-          } catch (e) {
-            console.warn('Commons API error for', query, e);
-            return null;
-          }
-        }
-
-        async function populate(aEl) {
-          const q = aEl.dataset.query;
-          const img = aEl.querySelector('img');
-          const attrib = aEl.querySelector('.hw-attrib');
-
-          // preferovat oficiální stránku jako cíl odkazu
-          if (aEl.dataset.official) aEl.href = aEl.dataset.official;
-
-          attrib.innerHTML = '<small>Hledám obrázek na Commons…</small>';
-          const data = await fetchImageData(q);
-          if (!data) {
-            attrib.innerHTML = '<small>Obrázek nenalezen na Commons. Odkazuje na oficiální stránku.</small>';
-            img.src = placeholder(img.src);
-            return;
-          }
-
-          // použít obrázek z Commons, ale zachovat oficiální odkaz (data-official)
-          img.src = data.imageUrl || placeholder(img.src);
-          attrib.innerHTML = '<small>© ' + (data.artist ? data.artist.replace(/<[^>]+>/g,'') + ' · ' : '') +
-                             (data.licenseName ? ('<a href="' + data.licenseUrl + '" target="_blank" rel="noreferrer" style="color:var(--accent)">' + data.licenseName + '</a> · ') : '') +
-                             '<a href="' + data.filePage + '" target="_blank" rel="noreferrer" style="color:var(--accent)">Commons</a></small>';
-        }
-
-        (async function(){ await Promise.all(items.map(i => populate(i))); })();
-      })();
-    </script>
-  </div>
-</div>                <!-- Konec galerie HW -->
+                            <a class="hw-item" href="Images/HMI_GOT.jpg" target="_blank" rel="noreferrer" aria-label="Mitsubishi GOT – detail">
+                                <div class="hw-title">Mitsubishi HMI GOT</div>
+                                <img alt="Mitsubishi HMI GOT" loading="lazy" decoding="async" src="Images/HMI_GOT.jpg">
+                                <div class="hw-title">Mitsubishi HMI GOT</div>
+                                <div class="hw-attrib"><small>Lokální foto: Images/HMI_GOT.jpg</small></div>
+                            </a>
+                        </div>
+                    </div>
+                </div> 
+                <!-- Konec galerie HW -->
 
             </section>
 
