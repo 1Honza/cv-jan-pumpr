@@ -421,7 +421,7 @@
                 content: "";
                 position: absolute;
                 inset: 0;
-                background-image: url("https://images.pexels.com/photos/1181675/pexels-photo-1181675.jpeg?auto=compress&cs=tinysrgb&w=800");
+                background-image: url("Image/logo_1.jpg");
                 background-size: cover;
                 background-position: center;
                 opacity: 0.18;
@@ -740,6 +740,53 @@
             z-index: 50;
         }
 
+        /* --- Nové styly pro galerii HW (Wikimedia) --- */
+        .hardware-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin-top: 8px;
+        }
+        .hw-item {
+            background: rgba(15,23,42,0.95);
+            border: 1px solid rgba(148,163,184,0.35);
+            border-radius: 12px;
+            padding: 10px;
+            text-align: center;
+            transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            align-items: center;
+        }
+        .hw-item:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+        }
+        .hw-item img {
+            max-width: 100%;
+            height: 84px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+            filter: saturate(1.05);
+            background: rgba(255,255,255,0.02);
+            padding: 6px;
+            border-radius: 6px;
+        }
+        .hw-item .hw-title {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        .hw-item .hw-attrib {
+            font-size: 11px;
+            color: var(--text-muted);
+            opacity: 0.9;
+        }
+        @media (max-width:520px){
+            .hw-item img { height: 64px; }
+        }
+
         @media (max-width: 880px) {
             .hero {
                 grid-template-columns: minmax(0, 1fr);
@@ -810,8 +857,8 @@
                 </div>
 
                 <div class="lang-switch">
-                    <img src="https://flagcdn.com/w20/cz.png" id="lang-cz" class="flag" alt="CZ">
-                    <img src="https://flagcdn.com/w20/gb.png" id="lang-en" class="flag" alt="EN">
+                    <img src="Image/logo_CZ.jpg" id="lang-cz" class="flag" alt="CZ">
+                    <img src="Image/logo_EN.jpg" id="lang-en" class="flag" alt="EN">
                 </div>
             </nav>
         </header>
@@ -883,8 +930,7 @@
                     <div class="hero-orbit">
                         <div class="hero-photo-wrap">
                             <img class="hero-photo"
-                                 src="https://images.pexels.com/photos/1181675/pexels-photo-1181675.jpeg?auto=compress&cs=tinysrgb&w=800"
-                                 alt="Portrét Jana Pumpra při práci s průmyslovou automatizací" />
+                                 src="Image/logo_1.jpg"                                 alt="Portrét Jana Pumpra při práci s průmyslovou automatizací" />
                         </div>
 
                         <div class="hero-card" data-i18n="hero-card">
@@ -1275,6 +1321,125 @@ public static async Task<IEnumerable<Defect>> GetAllAsync(string tableName, stri
                         </div>
                     </div>
                 </div>
+
+                <!-- Nahraď stávající blok galerie v sekci #dovednosti tímto blokem.
+     Tento skript dynamicky vyhledá vhodné obrázky na Wikimedia Commons přes jejich API,
+     doplní URL obrázku a základní atribuci (autor + licence). Zkontroluj prosím výsledky
+     přímo na stránkách Commons před publikací. -->
+<!-- Galerie: oficiální odkazy + hledání obrázků na Commons -->
+<div class="card" aria-label="Hardware & HMI ukázky">
+  <div class="card-header">
+    <h3 class="card-title">Ukázky zařízení a HMI</h3>
+    <div class="card-tag">Keyence, Mitsubishi, Siemens, Pro-Face</div>
+  </div>
+  <div class="card-body">
+    <p style="margin-bottom:10px; color:var(--text-muted); font-size:13px;">
+      Kliknutím otevřete oficiální stránky výrobce. Obrázky se načítají z Wikimedia Commons (pokud jsou dostupné) — ověřte prosím licence před publikací.
+    </p>
+
+    <div class="hardware-grid" id="hwGallery">
+      <a class="hw-item" data-query="Keyence IV3" data-official="https://www.keyence.com/products/vision/iv/" target="_blank" rel="noreferrer" aria-label="Keyence IV3 – info">
+        <img alt="Keyence IV3" loading="lazy" decoding="async" src="https://via.placeholder.com/320x180?text=Keyence">
+        <div class="hw-title">Keyence IV3 (vision)</div>
+        <div class="hw-attrib"><small>Načítání…</small></div>
+      </a>
+
+      <a class="hw-item" data-query="Mitsubishi FX5" data-official="https://www.mitsubishielectric.com/fa/products/cnt/plc/fx/" target="_blank" rel="noreferrer" aria-label="Mitsubishi FX5 – info">
+        <img alt="Mitsubishi FX5" loading="lazy" decoding="async" src="https://via.placeholder.com/320x180?text=Mitsubishi">
+        <div class="hw-title">Mitsubishi PLC FX5</div>
+        <div class="hw-attrib"><small>Načítání…</small></div>
+      </a>
+
+      <a class="hw-item" data-query="Siemens SIMATIC S7-1500" data-official="https://new.siemens.com/global/en/products/automation/systems/industrial/plc/simatic-s7-1500.html" target="_blank" rel="noreferrer" aria-label="Siemens S7-1500 – info">
+        <img alt="Siemens Simatic S7-1500" loading="lazy" decoding="async" src="https://via.placeholder.com/320x180?text=Siemens">
+        <div class="hw-title">Siemens SIMATIC S-1500</div>
+        <div class="hw-attrib"><small>Načítání…</small></div>
+      </a>
+
+      <a class="hw-item" data-query="Pro-face GOT" data-official="https://www.proface.com/" target="_blank" rel="noreferrer" aria-label="Pro-face GOT – info">
+        <img alt="Pro-face GOT" loading="lazy" decoding="async" src="https://via.placeholder.com/320x180?text=ProFace">
+        <div class="hw-title">Pro-Face / GOT (HMI)</div>
+        <div class="hw-attrib"><small>Načítání…</small></div>
+      </a>
+
+      <a class="hw-item" data-query="Siemens HMI" data-official="https://new.siemens.com/global/en/products/automation/human-machine-interface.html" target="_blank" rel="noreferrer" aria-label="Siemens HMI – info">
+        <img alt="Simatic Advanced HMI" loading="lazy" decoding="async" src="https://via.placeholder.com/320x180?text=HMI">
+        <div class="hw-title">Simatic Advanced / HMI</div>
+        <div class="hw-attrib"><small>Načítání…</small></div>
+      </a>
+
+      <a class="hw-item" data-query="Mitsubishi GOT" data-official="https://www.mitsubishielectric.com/fa/products/hmi/got/index.html" target="_blank" rel="noreferrer" aria-label="Mitsubishi GOT – info">
+        <img alt="GOT display" loading="lazy" decoding="async" src="https://via.placeholder.com/320x180?text=GOT">
+        <div class="hw-title">GOT / Display (ukázka)</div>
+        <div class="hw-attrib"><small>Načítání…</small></div>
+      </a>
+    </div>
+
+    <script>
+      (function() {
+        const items = Array.from(document.querySelectorAll('#hwGallery .hw-item'));
+        if (!items.length) return;
+
+        const apiBase = 'https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=1&prop=imageinfo&iiprop=url|extmetadata';
+        const placeholder = src => src || 'https://via.placeholder.com/320x180?text=Image+not+found';
+
+        function pickFirstPage(data) {
+          if (!data || !data.query || !data.query.pages) return null;
+          const pages = Object.values(data.query.pages);
+          return pages.length ? pages[0] : null;
+        }
+
+        async function fetchImageData(query) {
+          try {
+            const res = await fetch(apiBase + '&gsrsearch=' + encodeURIComponent(query));
+            if (!res.ok) return null;
+            const json = await res.json();
+            const page = pickFirstPage(json);
+            if (!page || !page.imageinfo) return null;
+            const ii = page.imageinfo[0];
+            const meta = ii.extmetadata || {};
+            return {
+              imageUrl: ii.url || '',
+              filePage: 'https://commons.wikimedia.org/wiki/' + encodeURIComponent(page.title),
+              artist: (meta.Artist && meta.Artist.value) || '',
+              licenseName: (meta.LicenseShortName && meta.LicenseShortName.value) || '',
+              licenseUrl: (meta.LicenseUrl && meta.LicenseUrl.value) || ''
+            };
+          } catch (e) {
+            console.warn('Commons API error for', query, e);
+            return null;
+          }
+        }
+
+        async function populate(aEl) {
+          const q = aEl.dataset.query;
+          const img = aEl.querySelector('img');
+          const attrib = aEl.querySelector('.hw-attrib');
+
+          // preferovat oficiální stránku jako cíl odkazu
+          if (aEl.dataset.official) aEl.href = aEl.dataset.official;
+
+          attrib.innerHTML = '<small>Hledám obrázek na Commons…</small>';
+          const data = await fetchImageData(q);
+          if (!data) {
+            attrib.innerHTML = '<small>Obrázek nenalezen na Commons. Odkazuje na oficiální stránku.</small>';
+            img.src = placeholder(img.src);
+            return;
+          }
+
+          // použít obrázek z Commons, ale zachovat oficiální odkaz (data-official)
+          img.src = data.imageUrl || placeholder(img.src);
+          attrib.innerHTML = '<small>© ' + (data.artist ? data.artist.replace(/<[^>]+>/g,'') + ' · ' : '') +
+                             (data.licenseName ? ('<a href="' + data.licenseUrl + '" target="_blank" rel="noreferrer" style="color:var(--accent)">' + data.licenseName + '</a> · ') : '') +
+                             '<a href="' + data.filePage + '" target="_blank" rel="noreferrer" style="color:var(--accent)">Commons</a></small>';
+        }
+
+        (async function(){ await Promise.all(items.map(i => populate(i))); })();
+      })();
+    </script>
+  </div>
+</div>                <!-- Konec galerie HW -->
+
             </section>
 
             <!-- VZDĚLÁNÍ -->
@@ -1492,53 +1657,6 @@ public static async Task<IEnumerable<Defect>> GetAllAsync(string tableName, stri
                     "</ul>" +
                     "</div>",
 
-                "exp-kovosvit":
-                    '<div class="timeline-dot"></div>' +
-                    '<div class="timeline-header">' +
-                    '<div class="timeline-role">Technická podpora</div>' +
-                    '<div class="timeline-company">KOVOSVIT MAS, a.s., Sezimovo Ústí II</div>' +
-                    '<div class="timeline-date">10/2012 – 05/2017</div>' +
-                    "</div>" +
-                    '<div class="timeline-body">' +
-                    '<ul class="list">' +
-                    '<li><i class="fa-solid fa-angle-right"></i><span>Analýza poruch obráběcích center.</span></li>' +
-                    '<li><i class="fa-solid fa-angle-right"></i><span>Řešení softwarových, elektrických a mechanických závad.</span></li>' +
-                    '<li><i class="fa-solid fa-angle-right"></i><span>Podpora zákazníkům včetně dálkové diagnostiky (eWON).</span></li>' +
-                    '<li><i class="fa-solid fa-angle-right"></i><span>Specifikace náhradních dílů a školení servisních pracovníků.</span></li>' +
-                    "</ul>" +
-                    "</div>",
-
-                "exp-continental":
-                    '<div class="timeline-dot"></div>' +
-                    '<div class="timeline-header">' +
-                    '<div class="timeline-role">Test technik</div>' +
-                    '<div class="timeline-company">Continental Automotive s.r.o., Brandýs nad Labem</div>' +
-                    '<div class="timeline-date">11/2009 – 09/2012</div>' +
-                    "</div>" +
-                    '<div class="timeline-body">' +
-                    '<ul class="list">' +
-                    '<li><i class="fa-solid fa-angle-right"></i><span>Řešení technické dostupnosti výrobních linek pro automobilové zákazníky (BMW, Mercedes, Audi, VW, Opel, Škoda, Renault).</span></li>' +
-                    '<li><i class="fa-solid fa-angle-right"></i><span>Analýza poruch jednoúčelových strojů (JÚS) a jejich odstranění.</span></li>' +
-                    '<li><i class="fa-solid fa-angle-right"></i><span>Odlaďování SW (Victor, VisionPro, Insight, TestExec, MCD).</span></li>' +
-                    '<li><i class="fa-solid fa-angle-right"></i><span>Řešení problematiky kamer Cognex, Dataman, Omron, práce s databázemi LMN a SAP.</span></li>' +
-                    "</ul>" +
-                    "</div>",
-
-                "exp-motorjikov":
-                    '<div class="card-header">' +
-                    '<h3 class="card-title">Programování PLC a CNC</h3>' +
-                    '<div class="card-tag">Motor Jikov Fostron a.s.</div>' +
-                    '</div>' +
-                    '<div class="card-body">' +
-                    '<p><strong>Programátor PLC a CNC</strong> – Motor Jikov Fostron a.s., České Budějovice (02/2007 – 10/2009)</p>' +
-                    '<ul class="list" style="margin-top:6px;">' +
-                    '<li><i class="fa-solid fa-angle-right"></i><span>Elektroprojekční práce pro automatizaci a jednoúčelové stroje.</span></li>' +
-                    '<li><i class="fa-solid fa-angle-right"></i><span>Programování PLC (SIEMENS, MITSUBISHI, LENZE), projektování a oživování JÚS.</span></li>' +
-                    '<li><i class="fa-solid fa-angle-right"></i><span>Odlaďování a diagnostika SW.</span></li>' +
-                    '<li><i class="fa-solid fa-angle-right"></i><span>Programování CNC stroje CHIRON M800 (SINUMERIK D840, KOVOPROG 2.5D).</span></li>' +
-                    '</ul>' +
-                    '</div>',
-
             },
             en: {
                 "brand-role": "PLC & C# Developer | Traceability",
@@ -1605,270 +1723,6 @@ public static async Task<IEnumerable<Defect>> GetAllAsync(string tableName, stri
                     '<li><i class="fa-solid fa-angle-right"></i><span>Optimization of existing equipment (SW &amp; HW), project documentation, design and assembly of electrical cabinets.</span></li>' +
                     '</ul>' +
                     '</div>',
-
-                "exp-kovosvit":
-                    '<div class="timeline-dot"></div>' +
-                    '<div class="timeline-header">' +
-                    '<div class="timeline-role">Technical Support Engineer</div>' +
-                    '<div class="timeline-company">KOVOSVIT MAS, a.s., Sezimovo Ústí II</div>' +
-                    '<div class="timeline-date">10/2012 – 05/2017</div>' +
-                    '</div>' +
-                    '<div class="timeline-body">' +
-                    '<ul class="list">' +
-                    '<li><i class="fa-solid fa-angle-right"></i><span>Analysis of failures on machining centres produced by KOVOSVIT MAS.</span></li>' +
-                    '<li><i class="fa-solid fa-angle-right"></i><span>Troubleshooting software, electrical, and mechanical issues.</span></li>' +
-                    '<li><i class="fa-solid fa-angle-right"></i><span>Customer support including remote diagnostics using eWON and other tools.</span></li>' +
-                    '<li><i class="fa-solid fa-angle-right"></i><span>Spare parts specification and training of service technicians.</span></li>' +
-                    '</ul>' +
-                    '</div>',
-
-                "exp-continental":
-                    '<div class="timeline-dot"></div>' +
-                    '<div class="timeline-header">' +
-                    '<div class="timeline-role">Test Technician</div>' +
-                    '<div class="timeline-company">Continental Automotive s.r.o., Brandýs nad Labem</div>' +
-                    '<div class="timeline-date">11/2009 – 09/2012</div>' +
-                    '</div>' +
-                    '<div class="timeline-body">' +
-                    '<ul class="list">' +
-                    '<li><i class="fa-solid fa-angle-right"></i><span>Ensuring technical availability of production lines for instrument clusters and climate control units (BMW, Mercedes, Audi, VW, Opel, Škoda, Renault).</span></li>' +
-                    '<li><i class="fa-solid fa-angle-right"></i><span>Failure analysis and troubleshooting of one-purpose machines (JÚS).</span></li>' +
-                    '<li><i class="fa-solid fa-angle-right"></i><span>Debugging software (Victor, VisionPro, Insight, TestExec, MCD).</span></li>' +
-                    '<li><i class="fa-solid fa-angle-right"></i><span>Working with camera systems (Cognex, Dataman, Omron) and databases (LMN, SAP).</span></li>' +
-                    '</ul>' +
-                    '</div>',
-
-                "exp-motorjikov":
-                    '<div class="card-header">' +
-                    '<h3 class="card-title">PLC &amp; CNC Programming</h3>' +
-                    '<div class="card-tag">Motor Jikov Fostron a.s.</div>' +
-                    '</div>' +
-                    '<div class="card-body">' +
-                    '<p><strong>PLC &amp; CNC Programmer</strong> – Motor Jikov Fostron a.s., České Budějovice (02/2007 – 10/2009)</p>' +
-                    '<ul class="list" style="margin-top:6px;">' +
-                    '<li><i class="fa-solid fa-angle-right"></i><span>Electrical design for automation and special-purpose machines.</span></li>' +
-                    '<li><i class="fa-solid fa-angle-right"></i><span>PLC programming (SIEMENS, MITSUBISHI, LENZE), design and commissioning of one-purpose machines.</span></li>' +
-                    '<li><i class="fa-solid fa-angle-right"></i><span>Software debugging and diagnostics.</span></li>' +
-                    '<li><i class="fa-solid fa-angle-right"></i><span>CNC programming for CHIRON M800 with SINUMERIK D840 (KOVOPROG 2.5D – milling, drilling, tapping).</span></li>' +
-                    '</ul>' +
-                    '</div>',
-
-                "exp-teaching":
-                    '<div class="card-header">' +
-                    '<h3 class="card-title">Teaching &amp; vocational training</h3>' +
-                    '<div class="card-tag">VOŠ, SŠ – COP Sezimovo Ústí II</div>' +
-                    '</div>' +
-                    '<div class="card-body">' +
-                    '<p><strong>Vocational Training Instructor (Electrical)</strong> – CNC machine mechanics (10/2005 – 01/2007)</p>' +
-                    '<ul class="list" style="margin-top:6px;">' +
-                    '<li><i class="fa-solid fa-angle-right"></i><span>Teaching control and regulation (automation), sensors and transducers.</span></li>' +
-                    '<li><i class="fa-solid fa-angle-right"></i><span>Principles of programmable controllers, relay logic, controllers, and flip-flops.</span></li>' +
-                    '<li><i class="fa-solid fa-angle-right"></i><span>Handling I/O on CNC machines, electrical parameters, and signal types.</span></li>' +
-                    '<li><i class="fa-solid fa-angle-right"></i><span>Software creation, machine data (SINUMERIK, PHILIPS), drives, servo systems, HW and SW.</span></li>' +
-                    '</ul>' +
-                    '</div>',
-
-                "skills-title": "Technologies & skills",
-                "skills-subtitle": "PLC, software development, databases, diagnostics, and industrial communication",
-                "skills-stack-title": "Technical stack",
-                "skills-stack-tag": '<i class="fa-solid fa-gears"></i> industrial &amp; software',
-
-                "skills-plc":
-                    '<div class="skill-card-header">' +
-                    '<div class="skill-card-title">PLC &amp; HMI</div>' +
-                    '<span class="card-tag" style="font-size:10px;">SIMATIC, Mitsubishi, Omron…</span>' +
-                    '</div>' +
-                    '<div class="skill-card-body">' +
-                    '<ul class="list">' +
-                    '<li><i class="fa-solid fa-circle"></i><span>Siemens: TIA Portal 16, STEP 7, WinCC, LOGO!Soft, MicroWin</span></li>' +
-                    '<li><i class="fa-solid fa-circle"></i><span>Mitsubishi: GX Works2, GX Works3</span></li>' +
-                    '<li><i class="fa-solid fa-circle"></i><span>Omron, Keyence, ProFace, LENZE, SMC</span></li>' +
-                    '</ul>' +
-                    '</div>',
-
-                "skills-dev":
-                    '<div class="skill-card-header">' +
-                    '<div class="skill-card-title">Programming &amp; software development</div>' +
-                    '<span class="card-tag" style="font-size:10px;">C# .NET, Python…</span>' +
-                    '</div>' +
-                    '<div class="skill-card-body">' +
-                    '<ul class="list">' +
-                    '<li><i class="fa-solid fa-circle"></i><span>C# .NET 8, WinForm, WPF, XAML</span></li>' +
-                    '<li><i class="fa-solid fa-circle"></i><span>Python, SQL, MS SQL Server (SSMS)</span></li>' +
-                    '<li><i class="fa-solid fa-circle"></i><span>Previously: C/C++, Basic, Visual Basic, HTML</span></li>' +
-                    '<li><i class="fa-solid fa-circle"></i><span>Development of in-house desktop applications for production environments</span></li>' +
-                    '</ul>' +
-                    '</div>',
-
-                "skills-trace":
-                    '<div class="skill-card-header">' +
-                    '<div class="skill-card-title">Traceability &amp; databases</div>' +
-                    '<span class="card-tag" style="font-size:10px;">manufacturing processes</span>' +
-                    '</div>' +
-                    '<div class="skill-card-body">' +
-                    '<ul class="list">' +
-                    '<li><i class="fa-solid fa-circle"></i><span>Traceability solutions with MS SQL – tracking processes, operations, and responsible operators</span></li>' +
-                    '<li><i class="fa-solid fa-circle"></i><span>Integration with manufacturing systems and databases</span></li>' +
-                    '</ul>' +
-                    '</div>',
-
-                "skills-proto":
-                    '<div class="skill-card-header">' +
-                    '<div class="skill-card-title">Communication protocols</div>' +
-                    '<span class="card-tag" style="font-size:10px;">industrial networks</span>' +
-                    '</div>' +
-                    '<div class="skill-card-body">' +
-                    '<ul class="list">' +
-                    '<li><i class="fa-solid fa-circle"></i><span>EtherCAT, PROFINET</span></li>' +
-                    '<li><i class="fa-solid fa-circle"></i><span>EtherNET/IP, CC-Link, SLMP</span></li>' +
-                    '<li><i class="fa-solid fa-circle"></i><span>TCP/IP, network topologies</span></li>' +
-                    '</ul>' +
-                    '</div>',
-
-                "skills-vision":
-                    '<div class="skill-card-header">' +
-                    '<div class="skill-card-title">Machine vision systems</div>' +
-                    '<span class="card-tag" style="font-size:10px;">Cognex, Omron</span>' +
-                    '</div>' +
-                    '<div class="skill-card-body">' +
-                    '<ul class="list">' +
-                    '<li><i class="fa-solid fa-circle"></i><span>Cognex, Dataman, Omron, Keyence</span></li>' +
-                    '<li><i class="fa-solid fa-circle"></i><span>Insight, TestExec, MCD, VisionPro, Victor</span></li>' +
-                    '</ul>' +
-                    '</div>',
-
-                "skills-tools":
-                    '<div class="skill-card-header">' +
-                    '<div class="skill-card-title">Operating systems &amp; tools</div>' +
-                    '<span class="card-tag" style="font-size:10px;">development &amp; engineering</span>' +
-                    '</div>' +
-                    '<div class="skill-card-body">' +
-                    '<ul class="list">' +
-                    '<li><i class="fa-solid fa-circle"></i><span>Windows, Linux (Raspbian, Raspberry Pi)</span></li>' +
-                    '<li><i class="fa-solid fa-circle"></i><span>MS Office, Visual Studio 2022, PyCharm 2020</span></li>' +
-                    '<li><i class="fa-solid fa-circle"></i><span>AI Copilot GitHub, ProfiCad, AutoCAD</span></li>' +
-                    '</ul>' +
-                    '</div>',
-
-                "skills-diagnostics":
-                    '<div class="skill-card-header">' +
-                    '<div class="skill-card-title">Diagnostics &amp; measurement</div>' +
-                    '<span class="card-tag" style="font-size:10px;">mechatronics</span>' +
-                    '</div>' +
-                    '<div class="skill-card-body">' +
-                    '<ul class="list">' +
-                    '<li><i class="fa-solid fa-circle"></i><span>Electrical equipment measurement and diagnostics</span></li>' +
-                    '<li><i class="fa-solid fa-circle"></i><span>Control and regulation of dynamic systems</span></li>' +
-                    '<li><i class="fa-solid fa-circle"></i><span>Control of asynchronous and synchronous motors</span></li>' +
-                    '</ul>' +
-                    '</div>',
-
-                "skills-soft":
-                    '<div class="skill-card-header">' +
-                    '<div class="skill-card-title">Personal qualities</div>' +
-                    '<span class="card-tag" style="font-size:10px;">teamwork &amp; reliability</span>' +
-                    '</div>' +
-                    '<div class="skill-card-body">' +
-                    '<ul class="list">' +
-                    '<li><i class="fa-solid fa-circle"></i><span>Time flexibility and strong willingness to learn new technologies</span></li>' +
-                    '<li><i class="fa-solid fa-circle"></i><span>Ability to work independently and as part of a team, good communication and organisational skills</span></li>' +
-                    '<li><i class="fa-solid fa-circle"></i><span>Confident working with technical documentation</span></li>' +
-                    '</ul>' +
-                    '</div>',
-
-                "skills-cert":
-                    '<div class="skill-card-header">' +
-                    '<div class="skill-card-title">Authorisations &amp; driving</div>' +
-                    '<span class="card-tag" style="font-size:10px;">safety</span>' +
-                    '</div>' +
-                    '<div class="skill-card-body">' +
-                    '<ul class="list">' +
-                    '<li><i class="fa-solid fa-circle"></i><span>NV 194/2022 (formerly Decree 50/§6 – electrical qualification)</span></li>' +
-                    '<li><i class="fa-solid fa-circle"></i><span>Driving licence category B – active driver</span></li>' +
-                    '</ul>' +
-                    '</div>',
-
-                "edu-title": "Education",
-                "edu-subtitle": "Strong background in mechatronics, automation, and computer systems",
-
-                "edu-vos":
-                    '<div class="card-header">' +
-                    '<h3 class="card-title">Higher Professional Education</h3>' +
-                    '<div class="card-tag">Higher Vocational School Jihlava (2003–2005)</div>' +
-                    '</div>' +
-                    '<div class="card-body">' +
-                    '<p><strong>Field: Computer Systems</strong></p>' +
-                    '<ul class="list" style="margin-top:6px;">' +
-                    '<li><i class="fa-solid fa-angle-right"></i><span>Hardware, software, TCP/IP protocols, network topologies</span></li>' +
-                    '<li><i class="fa-solid fa-angle-right"></i><span>Operating systems: Windows, Linux, MS Office</span></li>' +
-                    '<li><i class="fa-solid fa-angle-right"></i><span>Programming in C/C++ and HTML</span></li>' +
-                    '<li><i class="fa-solid fa-angle-right"></i><span>PLC/IPLC – functions, control, programming (SIMATIC)</span></li>' +
-                    '<li><i class="fa-solid fa-angle-right"></i><span>Processor technology, robotics, integrated and distributed systems</span></li>' +
-                    '</ul>' +
-                    '</div>',
-
-                "edu-ss":
-                    '<div class="card-header">' +
-                    '<h3 class="card-title">Secondary Education</h3>' +
-                    '<div class="card-tag">VOŠ, SŠ – COP Sezimovo Ústí II (1999–2003)</div>' +
-                    '</div>' +
-                    '<div class="card-body">' +
-                    '<p><strong>Field: Mechatronics, Automation</strong></p>' +
-                    '<ul class="list" style="margin-top:6px;">' +
-                    '<li><i class="fa-solid fa-angle-right"></i><span>Electrical equipment measurement and diagnostics</span></li>' +
-                    '<li><i class="fa-solid fa-angle-right"></i><span>Control and regulation of dynamic systems</span></li>' +
-                    '<li><i class="fa-solid fa-angle-right"></i><span>Control of asynchronous and synchronous motors</span></li>' +
-                    '<li><i class="fa-solid fa-angle-right"></i><span>Digital electronics, A/D and D/A converters, servo drives</span></li>' +
-                    '<li><i class="fa-solid fa-angle-right"></i><span>Programming in Basic and Visual Basic</span></li>' +
-                    '<li><i class="fa-solid fa-angle-right"></i><span>PLC programming (SIMATIC, OMRON, FESTO, TWIDO)</span></li>' +
-                    '<li><i class="fa-solid fa-angle-right"></i><span>Coordinate systems, robot control and programming</span></li>' +
-                    '</ul>' +
-                    '</div>',
-
-                "lang-title": "Languages & GitHub",
-                "lang-subtitle": "What else I can offer",
-
-                "lang-card":
-                    '<div class="card-header">' +
-                    '<h3 class="card-title">Language skills</h3>' +
-                    '<div class="card-tag"><i class="fa-solid fa-language"></i></div>' +
-                    '</div>' +
-                    '<div class="card-body">' +
-                    '<ul class="list">' +
-                    '<li><i class="fa-solid fa-angle-right"></i><span><strong>Czech</strong> – native speaker</span></li>' +
-                    '<li><i class="fa-solid fa-angle-right"></i><span><strong>English</strong> – B1 level (technical texts, documentation, team communication)</span></li>' +
-                    '</ul>' +
-                    '</div>',
-
-                "github-card":
-                    '<div class="card-header">' +
-                    '<h3 class="card-title">GitHub &amp; work approach</h3>' +
-                    '<div class="card-tag"><i class="fa-brands fa-github"></i></div>' +
-                    '</div>' +
-                    '<div class="card-body">' +
-                    '<p>You can find examples of my work, experiments, and projects on my GitHub profile:</p>' +
-                    '<div class="chips-row">' +
-                    '<a class="chip" href="https://github.com/1Honza" target="_blank" rel="noreferrer">' +
-                    '<i class="fa-brands fa-github"></i><span>github.com/1Honza</span></a></div>' +
-                    '<p style="margin-top:10px;">I enjoy sharing knowledge (including teaching experience) and continuously learning new tools and technologies.</p>' +
-                    '</div>',
-
-                "contact-title": "Contact",
-                "contact-subtitle": "Feel free to reach out – I’ll be happy to discuss potential opportunities",
-
-                "contact-card":
-                    '<div class="card-header">' +
-                    '<h3 class="card-title">Contact details</h3>' +
-                    '<div class="card-tag"><i class="fa-solid fa-address-card"></i></div>' +
-                    '</div>' +
-                    '<div class="card-body">' +
-                    '<ul class="contact-list">' +
-                    '<li><i class="fa-solid fa-user"></i><span><strong>Name:</strong> Jan Pumpr</span></li>' +
-                    '<li><i class="fa-solid fa-location-dot"></i><span><strong>Location:</strong> Soběslav, Czech Republic</span></li>' +
-                    '<li><i class="fa-solid fa-phone"></i><span><strong>Phone:</strong> +420&nbsp;723&nbsp;551&nbsp;602</span></li>' +
-                    '<li><i class="fa-solid fa-envelope"></i><span><strong>E-mail:</strong> <a href="mailto:jpumpr@centrum.cz">jpumpr@centrum.cz</a></span></li>' +
-                    '</ul>' +
-                    '</div>'
             }
         };
 
@@ -1933,21 +1787,21 @@ public static async Task<IEnumerable<Defect>> GetAllAsync(string tableName, stri
                 cacheOriginalI18n();
 
             // scroll-top tlačítko
-            const scrollBtn = document.getElementById("scrollTopBtn");
-            if (scrollBtn) {
-                window.addEventListener("scroll", () => {
-                    if (window.scrollY > 320) {
-                        scrollBtn.classList.add("visible");
-                    } else {
-                        scrollBtn.classList.remove("visible");
-                    }
+                const scrollBtn = document.getElementById("scrollTopBtn");
+                if (scrollBtn) {
+                    window.addEventListener("scroll", () => {
+                        if (window.scrollY > 320) {
+                            scrollBtn.classList.add("visible");
+                        } else {
+                            scrollBtn.classList.remove("visible");
+                        }
+                    });
+                scrollBtn.addEventListener("click", () => {
+                    window.scrollTo({ top: 0, behavior: "smooth" });
                 });
-            scrollBtn.addEventListener("click", () => {
-                window.scrollTo({ top: 0, behavior: "smooth" });
-            });
-        } else {
-                console.warn("scrollTopBtn nenalezen");
-        }
+            } else {
+                    console.warn("scrollTopBtn nenalezen");
+            }
 
             // jazyková přepínací tlačítka
             const langCZ = document.getElementById("lang-cz");
@@ -1974,6 +1828,6 @@ public static async Task<IEnumerable<Defect>> GetAllAsync(string tableName, stri
         langEN.addEventListener("click", () => safeSetLanguage("en"));
 });
 
-</script>   
+</script>
 </body>
 </html>
