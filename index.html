@@ -677,7 +677,7 @@
 
         .contact-grid {
             display: grid;
-            grid-template-columns: minmax(0, 1fr);
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
             gap: 20px;
         }
 
@@ -738,7 +738,7 @@
             z-index: 50;
         }
 
-        /* --- Nové styly pro galerii HW (Wikimedia) --- */
+        /* --- Nové styly pro galerii HW --- */
         .hardware-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
@@ -823,6 +823,115 @@
                 padding-inline: 16px;
             }
         }
+
+        /* --- Galerie certifikátů --- */
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .cert-item {
+            background: rgba(15,23,42,0.95);
+            border: 1px solid rgba(148,163,184,0.35);
+            border-radius: 12px;
+            padding: 8px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            align-items: center;
+            cursor: pointer;
+            transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+        }
+
+            .cert-item:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+                border-color: rgba(59,130,246,0.7);
+            }
+
+            .cert-item img {
+                max-width: 100%;
+                height: 120px; 
+                object-fit: contain;
+                display: block;
+                margin: 0 auto;
+                background: rgba(255,255,255,0.02);
+                padding: 4px;
+                border-radius: 6px;
+            }
+
+        .cert-item-title {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        /* --- Modal pro zvětšený certifikát --- */
+        .cert-modal {
+            position: fixed;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 70;
+        }
+
+            .cert-modal.active {
+                display: flex;
+            }
+
+        .cert-modal-backdrop {
+            position: absolute;
+            inset: 0;
+            background: rgba(15,23,42,0.88);
+            backdrop-filter: blur(4px);
+        }
+
+        .cert-modal-content {
+            position: relative;
+            max-width: 90vw;
+            max-height: 90vh;
+            border-radius: 16px;
+            background: #020617;
+            border: 1px solid rgba(148,163,184,0.6);
+            box-shadow: var(--shadow-soft);
+            padding: 10px;
+            z-index: 71;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+            .cert-modal-content img {
+                max-width: 100%;
+                max-height: 85vh;
+                display: block;
+            }
+
+        .cert-modal-close {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            border: none;
+            background: rgba(15,23,42,0.9);
+            color: #e5e7eb;
+            border-radius: 999px;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: 1px solid rgba(148,163,184,0.6);
+        }
+
+            .cert-modal-close:hover {
+                background: rgba(15,23,42,1);
+            }
+
+
 
         @media (max-width: 520px) {
             .hero-meta {
@@ -1328,7 +1437,7 @@ public static async Task<IEnumerable<Defect>> GetAllAsync(string tableName, stri
                     </div>
                 </div>
 
-                <!-- Galerie: lokální obrázky z /Images -->
+                <!-- Galerie: HW -->
                 <div class="card" aria-label="Hardware & HMI ukázky" style="margin-top:18px" data-i18n="hw-gallery-card">
                     <div class="card-header">
                         <h3 class="card-title" data-i18n="hw-gallery-title">Ukázky zařízení a HMI </h3>
@@ -1373,6 +1482,8 @@ public static async Task<IEnumerable<Defect>> GetAllAsync(string tableName, stri
                     </div>
                 </div>
                 <!-- Konec galerie HW -->
+
+
             </section>
 
 
@@ -1424,6 +1535,109 @@ public static async Task<IEnumerable<Defect>> GetAllAsync(string tableName, stri
                     </div>
                 </div>
             </section>
+
+
+            <!-- CERTIFIKACE -->
+            <section class="section" id="certifikace">
+                <div class="section-header">
+                    <h2 class="section-title" data-i18n="cert-title">Certifikace</h2>
+                    <p class="section-subtitle" data-i18n="cert-subtitle">
+                        Vybraná školení a kurzy z oblasti automatizace, programování a průmyslových systémů
+                    </p>
+                </div>
+
+                <div class="card" aria-label="Certifikáty">
+                    <div class="card-header">
+                        <h3 class="card-title" data-i18n="cert-gallery-title">Galerie certifikátů</h3>
+                        <div class="card-tag" data-i18n="cert-gallery-tag">
+                            <i class="fa-solid fa-certificate"></i> průběžné vzdělávání
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <p style="margin-bottom:10px; color:var(--text-muted); font-size:13px;" data-i18n="cert-gallery-desc">
+                            Náhled vybraných certifikátů. Kliknutím na obrázek zobrazíte detail.
+                        </p>
+
+                        <div class="cert-grid" id="certGallery">
+
+                            <!-- Certifikaty jpg -->
+                            <div class="cert-grid" id="certGallery">
+                                <div class="cert-item" data-cert-src="Certifications/2_10_2018_ProEx_Step7.jpg" aria-label="STEP7 - ProEx training">
+                                    <img src="Certifications/2_10_2018_ProEx_Step7.jpg" alt="STEP7 - ProEx training">
+                                    <div class="cert-item-title">STEP7 – ProEx (10/2018)</div>
+                                </div>
+
+                                <div class="cert-item" data-cert-src="Certifications/4_7_2019_Omron_1.jpg" aria-label="Omron training 1">
+                                    <img src="Certifications/4_7_2019_Omron_1.jpg" alt="Omron training 1">
+                                    <div class="cert-item-title">Omron – training (07/2019)</div>
+                                </div>
+
+                                <div class="cert-item" data-cert-src="Certifications/5_7_2019_Omron_2.jpg" aria-label="Omron training 2">
+                                    <img src="Certifications/5_7_2019_Omron_2.jpg" alt="Omron training 2">
+                                    <div class="cert-item-title">Omron – training 2 (07/2019)</div>
+                                </div>
+
+                                <div class="cert-item" data-cert-src="Certifications/6_10_2019_ICT_C++.jpg" aria-label="ICT C++ training">
+                                    <img src="Certifications/6_10_2019_ICT_C++.jpg" alt="ICT C++ training">
+                                    <div class="cert-item-title">ICT – C++ training (10/2019)</div>
+                                </div>
+
+                                <div class="cert-item" data-cert-src="Certifications/7_9_2020_Mits.jpg" aria-label="Mitsubishi training">
+                                    <img src="Certifications/7_9_2020_Mits.jpg" alt="Mitsubishi training">
+                                    <div class="cert-item-title">Mitsubishi – training (09/2020)</div>
+                                </div>
+
+                                <div class="cert-item" data-cert-src="Certifications/8_10_2020_TIA_PRO_1.jpg" aria-label="TIA Portal PRO1">
+                                    <img src="Certifications/8_10_2020_TIA_PRO_1.jpg" alt="TIA Portal PRO1">
+                                    <div class="cert-item-title">TIA Portal – PRO1 training (10/2020)</div>
+                                </div>
+
+                                <div class="cert-item" data-cert-src="Certifications/9_10_2020_Engeto.jpg" aria-label="Python training">
+                                    <img src="Certifications/9_10_2020_Engeto.jpg" alt="Python training">
+                                    <div class="cert-item-title">Python – training (10/2020)</div>
+                                </div>
+
+                                <div class="cert-item" data-cert-src="Certifications/11_6_2022_Sinumerik.jpg" aria-label="Sinumerik training">
+                                    <img src="Certifications/11_6_2022_Sinumerik.jpg" alt="Sinumerik training">
+                                    <div class="cert-item-title">Sinumerik – training (06/2022)</div>
+                                </div>
+
+                                <div class="cert-item" data-cert-src="Certifications/12_9_22_ItNetwork_C_1.jpg" aria-label="C# .NET training">
+                                    <img src="Certifications/12_9_22_ItNetwork_C_1.jpg" alt="C# .NET training">
+                                    <div class="cert-item-title">C# .NET training (09/2022)</div>
+                                </div>
+
+                                <div class="cert-item" data-cert-src="Certifications/13_9_2022_TIA_SERV_2.jpg" aria-label="TIA Portal SERV2 training">
+                                    <img src="Certifications/13_9_2022_TIA_SERV_2.jpg" alt="TIA Portal SERV2 training">
+                                    <div class="cert-item-title">TIA Portal – SERV2 training (09/2022)</div>
+                                </div>
+
+                                <div class="cert-item" data-cert-src="Certifications/14_01_2023_ItNetwork_OOP_C_2.jpg" aria-label="C# .NET OOP training">
+                                    <img src="Certifications/14_01_2023_ItNetwork_OOP_C_2.jpg" alt="C# .NET OOP training">
+                                    <div class="cert-item-title">C# .NET OOP training (01/2023)</div>
+                                </div>
+
+                                <div class="cert-item" data-cert-src="Certifications/15_11_2025_Gopas_C_1.jpg" aria-label="Gopas C# .NET 1 training">
+                                    <img src="Certifications/15_11_2025_Gopas_C_1.jpg" alt="Gopas C# .NET 1 training">
+                                    <div class="cert-item-title">Gopas – C# .NET 1 training (11/2025)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Modal pro velký náhled certifikátu -->
+            <div class="cert-modal" id="certModal" aria-hidden="true">
+                <div class="cert-modal-backdrop" id="certModalBackdrop"></div>
+                <div class="cert-modal-content">
+                    <button class="cert-modal-close" id="certModalClose" aria-label="Zavřít certifikát">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                    <img id="certModalImage" alt="Certifikát - detail">
+                </div>
+            </div>
+
 
             <!-- JAZYKY & GITHUB -->
             <section class="section">
@@ -1479,30 +1693,56 @@ public static async Task<IEnumerable<Defect>> GetAllAsync(string tableName, stri
                 </div>
 
                 <div class="contact-grid">
-                    <div class="card" data-i18n="contact-card">
-                        <div class="card-header">
+                    <div class="card">
+                        <div class="card-header" data-i18n="contact-card-header">
                             <h3 class="card-title">Kontaktní údaje</h3>
                             <div class="card-tag"><i class="fa-solid fa-address-card"></i></div>
                         </div>
                         <div class="card-body">
-                            <ul class="contact-list">
-                                <li>
-                                    <i class="fa-solid fa-user"></i>
-                                    <span><strong>Jméno:</strong> Jan Pumpr</span>
-                                </li>
-                                <li>
-                                    <i class="fa-solid fa-location-dot"></i>
-                                    <span><strong>Bydliště:</strong> Soběslav, Česká republika</span>
-                                </li>
-                                <li>
-                                    <i class="fa-solid fa-phone"></i>
-                                    <span><strong>Telefon:</strong> +420&nbsp;723&nbsp;551&nbsp;602</span>
-                                </li>
-                                <li>
-                                    <i class="fa-solid fa-envelope"></i>
-                                    <span><strong>E-mail:</strong> <a href="mailto:jpumpr@centrum.cz">jpumpr@centrum.cz</a></span>
-                                </li>
-                            </ul>
+                            <div data-i18n="contact-card-body">
+                                <ul class="contact-list">
+                                    <li>
+                                        <i class="fa-solid fa-user"></i>
+                                        <span><strong>Jméno:</strong> Jan Pumpr</span>
+                                    </li>
+                                    <li>
+                                        <i class="fa-solid fa-location-dot"></i>
+                                        <span><strong>Bydliště:</strong> Soběslav, Česká republika</span>
+                                    </li>
+                                    <li>
+                                        <i class="fa-solid fa-phone"></i>
+                                        <span><strong>Telefon:</strong> +420&nbsp;723&nbsp;551&nbsp;602</span>
+                                    </li>
+                                    <li>
+                                        <i class="fa-solid fa-envelope"></i>
+                                        <span><strong>E-mail:</strong> <a href="mailto:jpumpr@centrum.cz">jpumpr@centrum.cz</a></span>
+                                    </li>
+                                    <li>
+                                        <i class="fa-brands fa-linkedin"></i>
+                                        <span>
+                                            <strong>LinkedIn:</strong>
+                                            <a href="https://linkedin.com/in/jan-pumpr-945824248" target="_blank" rel="noreferrer">
+                                                linkedin.com/in/jan-pumpr-945824248
+                                            </a>
+                                        </span>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <!-- POČÍTADLO NÁVŠTĚVNOSTI -->
+                            <div style="margin-top:14px; padding-top:10px; border-top:1px solid rgba(148,163,184,0.35); font-size:14px; color:var(--text-muted);">
+                                <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+                                    <i class="fa-solid fa-chart-line" style="color:var(--accent); width:18px;"></i>
+                                    <span>Website traffic:</span>
+                                </div>
+                                <div style="display:flex; align-items:center; gap:10px;">
+                                    <img src="https://api.visitorbadge.io/api/visitors?path=jan-pumpr-portfolio-index18&label=Visitors&countColor=%233b82f6&style=plastic"
+                                         alt="Visitor counter - visitorbadge.io"
+                                         loading="lazy"
+                                         decoding="async"
+                                         style="border-radius:6px; background:#020617; width:100px; height:auto;" />
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1644,8 +1884,34 @@ public static async Task<IEnumerable<Defect>> GetAllAsync(string tableName, stri
                 "hw-gallery-tag": "Keyence, Mitsubishi, Siemens, Pro-Face",
                 "hw-gallery-desc": "Obrázky níže jsou ukázky zařízení a HMI používané v praxi.",
 
+                // Certifikace
+                "cert-title": "Certifikace",
+                "cert-subtitle": "Vybraná školení a kurzy z oblasti automatizace, programování a průmyslových systémů",
+                "cert-gallery-title": "Galerie certifikátů",
+                "cert-gallery-tag": '<i class="fa-solid fa-certificate"></i> průběžné vzdělávání',
+                "cert-gallery-desc": "Náhled vybraných certifikátů. Kliknutím na obrázek zobrazíte detail.",
 
-                },
+
+                // Kontakty
+                "contact-title": "Kontakt",
+                "contact-subtitle": "Ozvěte se mi, rád s vámi proberu možnosti spolupráce",
+
+                "contact-card-header":
+                    '<h3 class="card-title">Kontaktní údaje</h3>' +
+                    '<div class="card-tag"><i class="fa-solid fa-address-card"></i></div>',
+
+                "contact-card-body":
+                    '<ul class="contact-list">' +
+                    '<li><i class="fa-solid fa-user"></i><span><strong>Jméno:</strong> Jan Pumpr</span></li>' +
+                    '<li><i class="fa-solid fa-location-dot"></i><span><strong>Bydliště:</strong> Soběslav, Česká republika</span></li>' +
+                    '<li><i class="fa-solid fa-phone"></i><span><strong>Telefon:</strong> +420&nbsp;723&nbsp;551&nbsp;602</span></li>' +
+                    '<li><i class="fa-solid fa-envelope"></i><span><strong>E-mail:</strong> <a href="mailto:jpumpr@centrum.cz">jpumpr@centrum.cz</a></span></li>' +
+                    '<li><i class="fa-brands fa-linkedin"></i><span><strong>LinkedIn:</strong> ' +
+                    '<a href="https://linkedin.com/in/jan-pumpr-945824248" target="_blank" rel="noreferrer">' +
+                    'linkedin.com/in/jan-pumpr-945824248</a></span></li>' +
+                    '</ul>',
+            },
+
             en: {
                 "brand-role": "PLC & C# Developer | Traceability",
 
@@ -1966,22 +2232,32 @@ public static async Task<IEnumerable<Defect>> GetAllAsync(string tableName, stri
                     '<p style="margin-top:10px;">I enjoy sharing knowledge (including teaching experience) and continuously learning new tools and technologies.</p>' +
                     '</div>',
 
+                // Certifications
+                "cert-title": "Certifications",
+                "cert-subtitle": "Selected trainings and courses in automation, programming, and industrial systems",
+                "cert-gallery-title": "Certificates gallery",
+                "cert-gallery-tag": '<i class="fa-solid fa-certificate"></i> continuous learning',
+                "cert-gallery-desc": "Preview of selected certificates. Click an image to see the full detail.",
+
+                // Contacts
                 "contact-title": "Contact",
                 "contact-subtitle": "Feel free to reach out – I’ll be happy to discuss potential opportunities",
 
-                "contact-card":
-                    '<div class="card-header">' +
+                "contact-card-header":
                     '<h3 class="card-title">Contact details</h3>' +
-                    '<div class="card-tag"><i class="fa-solid fa-address-card"></i></div>' +
-                    '</div>' +
-                    '<div class="card-body">' +
+                    '<div class="card-tag"><i class="fa-solid fa-address-card"></i></div>',
+
+                "contact-card-body":
                     '<ul class="contact-list">' +
                     '<li><i class="fa-solid fa-user"></i><span><strong>Name:</strong> Jan Pumpr</span></li>' +
                     '<li><i class="fa-solid fa-location-dot"></i><span><strong>Location:</strong> Soběslav, Czech Republic</span></li>' +
                     '<li><i class="fa-solid fa-phone"></i><span><strong>Phone:</strong> +420&nbsp;723&nbsp;551&nbsp;602</span></li>' +
                     '<li><i class="fa-solid fa-envelope"></i><span><strong>E-mail:</strong> <a href="mailto:jpumpr@centrum.cz">jpumpr@centrum.cz</a></span></li>' +
+                    '<li><i class="fa-brands fa-linkedin"></i><span><strong>LinkedIn:</strong> ' +
+                    '<a href="https://linkedin.com/in/jan-pumpr-945824248" target="_blank" rel="noreferrer">' +
+                    'linkedin.com/in/jan-pumpr-945824248</a></span></li>' +
                     '</ul>' +
-                    '</div>'
+                    '</div>',
             }
         };
 
@@ -2085,6 +2361,53 @@ public static async Task<IEnumerable<Defect>> GetAllAsync(string tableName, stri
 
             langCZ.addEventListener("click", () => safeSetLanguage("cz"));
             langEN.addEventListener("click", () => safeSetLanguage("en"));
+
+
+
+            // --- Certifikáty: modal pro zvětšený náhled ---
+            const certModal = document.getElementById("certModal");
+            const certModalImg = document.getElementById("certModalImage");
+            const certModalClose = document.getElementById("certModalClose");
+            const certModalBackdrop = document.getElementById("certModalBackdrop");
+
+            function openCertModal(src, altText) {
+                if (!certModal || !certModalImg) return;
+                certModalImg.src = src;
+                certModalImg.alt = altText || "Certifikát - detail";
+                certModal.classList.add("active");
+                certModal.setAttribute("aria-hidden", "false");
+            }
+
+            function closeCertModal() {
+                if (!certModal || !certModalImg) return;
+                certModal.classList.remove("active");
+                certModal.setAttribute("aria-hidden", "true");
+                certModalImg.src = "";
+            }
+
+            document.querySelectorAll(".cert-item").forEach(item => {
+                item.addEventListener("click", () => {
+                    const src = item.getAttribute("data-cert-src");
+                    const img = item.querySelector("img");
+                    const alt = img ? img.alt : "";
+                    if (src) openCertModal(src, alt);
+                });
+            });
+
+            if (certModalClose) {
+                certModalClose.addEventListener("click", closeCertModal);
+            }
+            if (certModalBackdrop) {
+                certModalBackdrop.addEventListener("click", closeCertModal);
+            }
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape" && certModal && certModal.classList.contains("active")) {
+                    closeCertModal();
+                }
+            });
+
+
+
         });
 
     </script>   
